@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toptal Screening Prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool with the discipline of a training logbook
+   IDEA a coach's daily session sheet: today's drills, a streak ledger, phase readiness gauges
+   PICTURE 12-week practice grid beside a large readiness figure and five phase meters
+   COLOUR white ground, ink #121212, red #e3120b for timers and what matters, slate #2e6f8e for progress, pale #e3ecf0 panels
+   TYPE Source Serif 4 display + Inter text, JetBrains Mono for code
+   LAYOUT laptop: title row, then readiness+meters left / grid right, session list below; phone: stacked title, picture, list */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e9eef1);--mut:light-dark(#555c61,#9fb0ba);--red:light-dark(#e3120b,#ff5a4f);--sl:light-dark(#2e6f8e,#6fb3d4);--pn:light-dark(#e3ecf0,#17262e);--ln:light-dark(#c9d6dd,#2a3d47);--cd:light-dark(#f6f8f9,#0b1216);--ok:light-dark(#1d7a46,#5fd08f);--g1:light-dark(#c8dde8,#1f4558);--g2:light-dark(#86b5cc,#2f6f8f);--g3:light-dark(#2e6f8e,#6fb3d4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(30px,4.4vw,46px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:20px}
+p{margin:0 0 .8em}a{color:var(--sl)}code,pre,textarea.code{font-family:"JetBrains Mono",ui-monospace,monospace}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.mut{color:var(--mut)}.sm{font-size:14px}.nw{white-space:nowrap}.num{font-variant-numeric:tabular-nums}
+button,.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--sl);outline-offset:2px}
+button.pri{background:var(--red);border-color:var(--red);color:#fff}button.sl{background:var(--sl);border-color:var(--sl);color:#fff}button:disabled{opacity:.45;cursor:default}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--ln);border-radius:6px;padding:10px 12px;min-height:44px;width:100%}
+textarea{min-height:120px;resize:vertical;line-height:1.5}textarea.code{font-size:14px;min-height:260px;background:var(--cd);tab-size:4}
+pre{background:var(--cd);border:1px solid var(--ln);border-radius:6px;padding:14px;font-size:13.5px;line-height:1.5;overflow-x:auto;margin:0 0 12px}
+.pn{background:var(--pn);border-radius:8px;padding:18px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--pn);color:var(--ink);white-space:nowrap}
+.tag.E{background:color-mix(in srgb,var(--ok) 18%,var(--bg))}.tag.M{background:color-mix(in srgb,var(--sl) 22%,var(--bg))}.tag.H{background:color-mix(in srgb,var(--red) 20%,var(--bg))}
+.scroll{overflow-x:auto}ul.clean{list-style:none;padding:0;margin:0}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{border-bottom:1px solid var(--ln)}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px max(4vw,16px) 0;max-width:calc(1240px + 8vw);margin:0 auto}
+.tab{background:var(--red);color:#fff;font:700 14px Inter,sans-serif;padding:6px 10px;border-radius:0 0 4px 4px;margin-top:-14px;align-self:flex-start}
+.brand{font:700 22px "Source Serif 4",Georgia,serif;letter-spacing:-.01em}
+#sync{margin-left:auto;font-size:13px;color:var(--mut)}
+nav{display:flex;gap:4px;overflow-x:auto;padding:8px max(4vw,16px) 0;max-width:calc(1240px + 8vw);margin:0 auto;scrollbar-width:thin}
+nav a{flex:none;text-decoration:none;color:var(--mut);font-weight:600;font-size:15px;padding:10px 12px;border-bottom:3px solid transparent}
+nav a[aria-current=page]{color:var(--ink);border-bottom-color:var(--red)}
+</style>
+<header>
+<div class="top"><span class="tab">Toptal</span><span class="brand">Screening prep</span><span id="sync">Saved in this browser</span></div>
+<nav id="nav">
+<a href="#today">Today</a><a href="#phases">The 5 phases</a><a href="#coding">Coding drills</a><a href="#mock">Mock exams</a><a href="#speak">Communication</a><a href="#cards">Flashcards</a><a href="#project">Test project</a><a href="#progress">Progress</a>
+</nav>
+</header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:stretch}
+.ready{display:flex;gap:18px;align-items:flex-end;margin:6px 0 14px}.big{font:700 clamp(64px,9vw,104px)/.9 "Source Serif 4",Georgia,serif;letter-spacing:-.04em}
+.meter{display:grid;grid-template-columns:12.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px;margin:7px 0}
+.bar{height:10px;background:var(--pn);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--sl);border-radius:99px;transition:width .6s}
+.grid84{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;aspect-ratio:12/7.6;width:100%}
+.grid84 b{border-radius:3px;background:var(--bg)}.grid84 b.l1{background:var(--g1)}.grid84 b.l2{background:var(--g2)}.grid84 b.l3{background:var(--g3)}.grid84 b.td{outline:2px solid var(--red);outline-offset:1px}
+.legend{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mut);margin-top:8px}.legend b{width:13px;height:13px;border-radius:3px;display:inline-block}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:10px;margin-top:14px}.stat{border-top:2px solid var(--ink);padding-top:6px}.stat strong{display:block;font:700 28px "Source Serif 4",serif}
+.sess{display:grid;gap:10px;margin-top:8px}
+.task{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;border:1px solid var(--ln);border-radius:8px;padding:12px 14px}
+.task.done{background:var(--pn);border-color:transparent}.chk{width:32px;height:32px;border-radius:50%;border:2px solid var(--ln);display:grid;place-items:center;font-weight:700}
+.task.done .chk{background:var(--ok);border-color:var(--ok);color:#fff}.task h3{font-size:18px;margin:0 0 2px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.task{grid-template-columns:36px minmax(0,1fr)}.task>button{grid-column:1/-1}.meter{grid-template-columns:7.5em minmax(0,1fr) 2.6em}}
+</style>
+<main id="view" class="band"><div class="wrap"><h1>Loading your session…</h1></div></main>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.side{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,2.2fr);gap:24px;align-items:start}
+.plist{display:grid;gap:6px;max-height:75vh;overflow:auto;padding-right:4px}
+.pitem{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;text-align:left;padding:10px 12px;border:1px solid var(--ln);border-radius:6px;background:var(--bg);font-weight:500;min-height:44px}
+.pitem.on{border-color:var(--ink);box-shadow:inset 4px 0 0 var(--red)}.pitem small{grid-column:1/-1;color:var(--mut);font-size:13px}
+.timer{font:700 clamp(28px,4vw,40px)/1 "JetBrains Mono",monospace;font-variant-numeric:tabular-nums}.timer.low{color:var(--red)}
+.phase{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:18px;border-top:2px solid var(--ink);padding:22px 0}
+.phase .n{font:700 64px/.9 "Source Serif 4",serif;color:var(--red)}
+.cols3{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:18px}
+.cols3 h4{margin:0 0 6px;font-size:15px}.cols3 ul{margin:0;padding-left:18px}.cols3 li{margin:3px 0}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}.ck input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:var(--sl)}
+.card{max-width:720px;margin:0 auto;border:1px solid var(--ln);border-radius:12px;padding:clamp(20px,4vw,40px);min-height:260px;display:flex;flex-direction:column;justify-content:center;background:var(--bg);box-shadow:0 10px 0 -4px var(--pn),0 20px 0 -8px color-mix(in srgb,var(--pn) 60%,transparent)}
+.card .q{font:600 clamp(22px,3vw,28px)/1.25 "Source Serif 4",serif}
+.chat{display:grid;gap:8px;max-height:320px;overflow:auto;padding:10px;background:var(--cd);border:1px solid var(--ln);border-radius:6px;margin-bottom:8px}
+.msg{padding:8px 12px;border-radius:8px;max-width:88%;font-size:15px;white-space:pre-wrap}.msg.u{justify-self:end;background:color-mix(in srgb,var(--sl) 18%,var(--bg))}.msg.a{background:var(--pn)}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--ln);vertical-align:top}th{font-weight:600}
+details{border-top:1px solid var(--ln);padding:10px 0}summary{cursor:pointer;font-weight:600;min-height:32px}
+.fb{border-left:4px solid var(--sl);padding:12px 16px;background:var(--cd);border-radius:0 6px 6px 0;white-space:pre-wrap}
+.phr{display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:14px}
+@media(max-width:820px){.two,.side{grid-template-columns:minmax(0,1fr)}.plist{max-height:300px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--ln)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0}.stack td::before{content:attr(data-l);color:var(--mut)}.phase{grid-template-columns:minmax(0,1fr)}.phase .n{font-size:44px}}
+</style>
+<footer class="band sm mut" style="border-top:1px solid var(--ln)"><div class="wrap">Phase details come from Toptal's published screening page and candidate reports on Glassdoor (2016–2026). Toptal says its process can change, so check your recruiter's instructions. Practice problems are Codility-style originals and classics, not leaked test questions.</div></footer>
+
+<script>
+{
+/* ================= DATA ================= */
+const PHASES=[
+{n:1,t:"Language & personality",fmt:"A 15–30 minute video call with a recruiter. Some tracks ask for a recorded intro video first. No coding.",
+eval:["Clear, professional English: can you be understood without effort?","Listening: do you answer the question that was asked?","Structure: short, ordered answers with concrete results","Personality: enthusiasm, ownership, how you'd come across to a client","Fit for remote freelancing: availability, time-zone overlap, rate expectations"],
+prep:["Script and rehearse a 60-second and a 3-minute intro (Communication tab)","Prepare 4–5 project stories in STAR form with numbers","Have crisp answers for: why Toptal, why freelance, hours per week, start date, rate","Test camera, mic, light and internet; use a headset","Speak slower than feels natural; pause instead of saying um"],
+fail:["Rambling 5-minute answers","Not understanding a question and guessing instead of asking","Vague claims with no specifics","Sounding memorised or flat","Bad audio that makes you hard to understand"]},
+{n:2,t:"In-depth skill review (timed algorithms)",fmt:"An online Codility test, usually 3 tasks in about 90 minutes (some candidates report 100–180), in a language you choose, within a 48-hour window. Typical spread: one easy, one medium, one harder.",
+eval:["Correctness on hidden tests, including edge cases","Performance: many tasks need O(n) or O(n log n) to pass large inputs","Working under time pressure","Integrity: the test is done alone, with no outside help or AI tools"],
+prep:["Work through Codility's free Lessons 1–17 and their demo task","Drill with a 30-minute timer per problem (Coding drills)","Always write your own tests: empty, single element, min/max values, duplicates, negatives, overflow","Know Kotlin stdlib cold: sort, sumOf, groupingBy, ArrayDeque, IntArray, Long math","Run one full 90-minute mock each week (Mock exams)"],
+fail:["Correct but O(n²) on large inputs","Int overflow (use Long for sums and products)","Running out of time on task 3 after over-polishing task 1","Trusting the 1–2 sample tests Codility shows","Three half-done answers instead of two fully correct ones"]},
+{n:3,t:"Live screening",fmt:"About an hour on video with a senior engineer in your field. A chat about your experience, then live exercises with your screen shared, often two 15-minute problems or one 30-minute problem. Requirements are frequently left vague on purpose. Toptal reports that about 7.4% of app-developer applicants pass this step.",
+eval:["Problem solving in real time","Communication while coding: thinking out loud, asking clarifying questions","Depth of experience in your stack (expect Android, Kotlin and architecture questions)","Testing your own code before you say done","Creativity and calm under pressure"],
+prep:["Practise 15-minute problems out loud with the AI interviewer (Mock exams → Live)","Learn the clarify → plan → code → test rhythm (Communication → Phrasebook)","Prepare your IDE or editor: Kotlin scratch file, main() with sample inputs","Be ready to explain decisions in your Codility answers","Revise Android fundamentals daily (Flashcards)"],
+fail:["Silent coding","Starting to code before confirming the input, output and edge cases","Not running or tracing the code","Arguing with the interviewer instead of adapting to hints","Poor screen-share setup that eats minutes"]},
+{n:4,t:"Test project",fmt:"A real-world project that takes 1–3 weeks (candidates report 20–30 hours of work), followed by a review call where the screener asks about your decisions and any flaws they found. Toptal reports that about 3.2% of app-developer applicants pass this step.",
+eval:["Competence: working, well-structured code","Thoroughness: edge cases, error states, tests","Professionalism: meeting the deadline, proactive updates, clean repo and README","Integrity: your own work, honest about trade-offs","Explaining and defending decisions in the review call"],
+prep:["Read the spec twice and send clarifying questions on day 1","Plan milestones; send short progress updates","Use the Test project checklist and README template","Ship small, clean commits; add tests and a CI check","Rehearse the review-call questions out loud"],
+fail:["Missing the deadline without warning","Ignoring part of the spec","No tests, no README, no setup instructions","Over-engineering a small brief","Not knowing why a library or pattern was chosen"]},
+{n:5,t:"Continued excellence",fmt:"Not a gate. Once you're in, Toptal expects you to keep a strong track record: client interviews for each match, then performance and feedback on engagements.",
+eval:["Client interviews: same skills as phase 1, aimed at a business problem","Reliability and communication on engagements","Client feedback over time"],
+prep:["Turn your intro into a client pitch that leads with business outcomes","Keep a polished profile with quantified project results","Prepare a 'first two weeks' plan you can describe to clients"],
+fail:["Treating client interviews as a formality","Overpromising timelines"]}];
+
+const P=[
+{id:"missing",t:"Smallest missing positive",c:"Arrays",l:"E",m:"cod",s:"Given an array A of N integers (N ≤ 100,000, values −1,000,000…1,000,000), return the smallest positive integer that does not occur in A.",x:"[1, 3, 6, 4, 1, 2] → 5\n[1, 2, 3] → 4\n[−1, −3] → 1",e:["All negatives","Duplicates","Single element","A contains exactly 1..N"],h:["The answer is always in 1..N+1.","A boolean array of size N+2 is enough; ignore values outside the range."],k:`fun solution(A: IntArray): Int {
+    val seen = BooleanArray(A.size + 2)
+    for (x in A) if (x in 1..A.size + 1) seen[x] = true
+    for (i in 1..A.size + 1) if (!seen[i]) return i
+    return A.size + 1
+}`,cx:"O(N) time, O(N) space"},
+{id:"bingap",t:"Binary gap",c:"Bits",l:"E",m:"cod",s:"Return the length of the longest run of zeros surrounded by ones on both sides in the binary representation of a positive int N. Return 0 if there is none.",x:"9 (1001) → 2\n529 (1000010001) → 4\n20 (10100) → 1\n32 (100000) → 0",e:["Trailing zeros don't count","N = 1","N = Int.MAX_VALUE"],h:["Walk the bits from least significant.","Start counting only after the first 1 has been seen."],k:`fun solution(N: Int): Int {
+    var n = N; var best = 0; var cur = -1   // -1: no 1 seen yet
+    while (n > 0) {
+        if ((n and 1) == 1) { if (cur > best) best = cur; cur = 0 }
+        else if (cur >= 0) cur++
+        n = n shr 1
+    }
+    return best
+}`,cx:"O(log N) time, O(1) space"},
+{id:"rotate",t:"Cyclic rotation",c:"Arrays",l:"E",m:"cod",s:"Rotate array A to the right K times (each element moves one index right, the last goes to the front). Return the rotated array.",x:"A=[3, 8, 9, 7, 6], K=3 → [9, 7, 6, 3, 8]",e:["Empty array","K = 0","K larger than N or a multiple of N"],h:["Element i ends up at (i + K) % N."],k:`fun solution(A: IntArray, K: Int): IntArray {
+    val n = A.size
+    if (n == 0) return A
+    val r = IntArray(n)
+    for (i in 0 until n) r[(i + K) % n] = A[i]
+    return r
+}`,cx:"O(N) time, O(N) space"},
+{id:"oddocc",t:"Odd occurrence",c:"Bits",l:"E",m:"cod",s:"A non-empty array of odd length has every value paired except one. Return the unpaired value.",x:"[9, 3, 9, 3, 9, 7, 9] → 7",e:["Single element","Value appears 3 times (still odd)"],h:["x xor x = 0 and xor is commutative."],k:`fun solution(A: IntArray): Int = A.fold(0) { acc, x -> acc xor x }`,cx:"O(N) time, O(1) space"},
+{id:"permmiss",t:"Missing element in permutation",c:"Math",l:"E",m:"cod",s:"A holds N distinct integers from 1..N+1, so exactly one is missing. Return it.",x:"[2, 3, 1, 5] → 4",e:["Empty array → 1","Missing value is N+1","Sum overflow with N = 100,000"],h:["Expected sum minus actual sum; do it in Long."],k:`fun solution(A: IntArray): Int {
+    val n = A.size.toLong() + 1
+    val expected = n * (n + 1) / 2
+    return (expected - A.sumOf { it.toLong() }).toInt()
+}`,cx:"O(N) time, O(1) space"},
+{id:"frogriver",t:"Frog river one",c:"Hashing",l:"E",m:"cod",s:"Leaves fall at positions A[t] at time t. The frog needs every position 1..X covered. Return the earliest time it can cross, or −1.",x:"X=5, A=[1, 3, 1, 4, 2, 3, 5, 4] → 6",e:["Never covered → −1","Positions repeat","X = 1"],h:["Count how many distinct positions are still missing."],k:`fun solution(X: Int, A: IntArray): Int {
+    val seen = BooleanArray(X + 1); var left = X
+    for ((t, p) in A.withIndex())
+        if (p <= X && !seen[p]) { seen[p] = true; if (--left == 0) return t }
+    return -1
+}`,cx:"O(N) time, O(X) space"},
+{id:"tape",t:"Tape equilibrium",c:"Prefix sums",l:"E",m:"cod",s:"Split A at P (0 < P < N) into A[0..P−1] and A[P..N−1]. Return the minimal absolute difference between the two sums.",x:"[3, 1, 2, 4, 3] → 1",e:["N = 2","Negative values","Both parts must be non-empty"],h:["Track the running left sum; right = total − left."],k:`fun solution(A: IntArray): Int {
+    val total = A.sumOf { it.toLong() }
+    var left = 0L; var best = Long.MAX_VALUE
+    for (p in 1 until A.size) {
+        left += A[p - 1]
+        best = minOf(best, kotlin.math.abs(total - 2 * left))
+    }
+    return best.toInt()
+}`,cx:"O(N) time, O(1) space"},
+{id:"maxcounters",t:"Max counters",c:"Arrays",l:"M",m:"cod",s:"N counters start at 0. For each op X in A: if 1 ≤ X ≤ N, increment counter X; if X = N+1, set all counters to the current maximum. Return the final counters.",x:"N=5, A=[3, 4, 4, 6, 1, 4, 4] → [3, 2, 2, 4, 2]",e:["Many max-all ops in a row (naive is O(N·M))","No max-all ops","All ops are max-all"],h:["Don't apply max-all eagerly: keep a lazy base.","Raise a counter to base only when you touch it, and once at the end."],k:`fun solution(N: Int, A: IntArray): IntArray {
+    val c = IntArray(N); var base = 0; var max = 0
+    for (op in A) {
+        if (op <= N) {
+            val i = op - 1
+            if (c[i] < base) c[i] = base
+            c[i]++
+            if (c[i] > max) max = c[i]
+        } else base = max
+    }
+    for (i in 0 until N) if (c[i] < base) c[i] = base
+    return c
+}`,cx:"O(N + M) time"},
+{id:"cars",t:"Passing cars",c:"Prefix sums",l:"E",m:"cod",s:"A has 0 (car going east) and 1 (car going west). Count pairs (P < Q) with A[P]=0 and A[Q]=1. Return −1 if the count exceeds 1,000,000,000.",x:"[0, 1, 0, 1, 1] → 5",e:["All zeros or all ones","Count overflowing Int","Exactly 1,000,000,000 is allowed"],h:["Each west car pairs with every east car before it."],k:`fun solution(A: IntArray): Int {
+    var east = 0L; var pairs = 0L
+    for (x in A) {
+        if (x == 0) east++
+        else { pairs += east; if (pairs > 1_000_000_000) return -1 }
+    }
+    return pairs.toInt()
+}`,cx:"O(N) time, O(1) space"},
+{id:"genomic",t:"Genomic range query",c:"Prefix sums",l:"M",m:"cod",s:"S is a DNA string of A, C, G, T with impact 1, 2, 3, 4. For each query K, return the minimal impact in S[P[K]..Q[K]].",x:"S=\"CAGCCTA\", P=[2, 5, 0], Q=[4, 5, 6] → [2, 4, 1]",e:["P = Q (single char)","Whole string","Up to 50,000 queries on 100,000 chars"],h:["Keep a prefix count per letter.","For each query check A, then C, then G: the first letter present wins."],k:`fun solution(S: String, P: IntArray, Q: IntArray): IntArray {
+    val n = S.length
+    val pre = Array(4) { IntArray(n + 1) }
+    val idx = mapOf('A' to 0, 'C' to 1, 'G' to 2, 'T' to 3)
+    for (i in 0 until n) {
+        for (k in 0 until 4) pre[k][i + 1] = pre[k][i]
+        pre[idx.getValue(S[i])][i + 1]++
+    }
+    return IntArray(P.size) { q ->
+        (0 until 4).first { k -> pre[k][Q[q] + 1] - pre[k][P[q]] > 0 } + 1
+    }
+}`,cx:"O(N + M) time, O(N) space"},
+{id:"minavg",t:"Min average two slice",c:"Prefix sums",l:"M",m:"cod",s:"Find the starting index of the slice (length ≥ 2) with the minimal average. If several, return the smallest index.",x:"[4, 2, 2, 5, 1, 5, 8] → 1",e:["N = 2","All equal values","Negative values"],h:["Any minimal slice contains a minimal slice of length 2 or 3.","Only check lengths 2 and 3."],k:`fun solution(A: IntArray): Int {
+    var best = Double.MAX_VALUE; var pos = 0
+    for (i in 0 until A.size - 1) {
+        val a2 = (A[i] + A[i + 1]) / 2.0
+        if (a2 < best) { best = a2; pos = i }
+        if (i + 2 < A.size) {
+            val a3 = (A[i] + A[i + 1] + A[i + 2]) / 3.0
+            if (a3 < best) { best = a3; pos = i }
+        }
+    }
+    return pos
+}`,cx:"O(N) time, O(1) space"},
+{id:"distinct",t:"Distinct values",c:"Sorting",l:"E",m:"cod",s:"Return the number of distinct values in A.",x:"[2, 1, 1, 2, 3, 1] → 3",e:["Empty array → 0","Negative values"],h:["A hash set, or sort and count changes."],k:`fun solution(A: IntArray): Int = A.toHashSet().size`,cx:"O(N) expected time"},
+{id:"maxprod3",t:"Max product of three",c:"Sorting",l:"E",m:"cod",s:"Return the maximal product of any triplet in A (N ≥ 3, values −1,000…1,000).",x:"[−3, 1, 2, −2, 5, 6] → 60",e:["Two big negatives times the largest positive","All negatives","Zeros"],h:["After sorting, the answer is one of two candidates."],k:`fun solution(A: IntArray): Int {
+    A.sort(); val n = A.size
+    return maxOf(A[n - 1] * A[n - 2] * A[n - 3], A[0] * A[1] * A[n - 1])
+}`,cx:"O(N log N) time (it sorts the input in place; say so)"},
+{id:"triangle",t:"Triangle",c:"Sorting",l:"E",m:"cod",s:"Return 1 if A contains three values that can form a triangle (each pair sums to more than the third), else 0.",x:"[10, 2, 5, 1, 8, 20] → 1\n[10, 50, 5, 1] → 0",e:["Values near Int.MAX_VALUE (overflow)","Negatives and zeros","N < 3"],h:["After sorting, only neighbouring triples need checking.","Add as Long."],k:`fun solution(A: IntArray): Int {
+    A.sort()
+    for (i in 0 until A.size - 2)
+        if (A[i].toLong() + A[i + 1] > A[i + 2]) return 1
+    return 0
+}`,cx:"O(N log N) time"},
+{id:"discs",t:"Number of disc intersections",c:"Sorting",l:"H",m:"cod",s:"Disc J is centred at (J, 0) with radius A[J]. Count intersecting pairs (touching counts). Return −1 if more than 10,000,000.",x:"[1, 5, 2, 1, 4, 0] → 11",e:["Radius up to Int.MAX_VALUE (use Long)","Single disc","Over 10,000,000 pairs"],h:["Sort all left edges and all right edges separately.","For the i-th start, discs already open = i − (ends strictly before this start)."],k:`fun solution(A: IntArray): Int {
+    val n = A.size
+    val starts = LongArray(n) { it - A[it].toLong() }.also { it.sort() }
+    val ends = LongArray(n) { it + A[it].toLong() }.also { it.sort() }
+    var count = 0L; var j = 0
+    for (i in 0 until n) {
+        while (j < n && ends[j] < starts[i]) j++
+        count += i - j
+        if (count > 10_000_000) return -1
+    }
+    return count.toInt()
+}`,cx:"O(N log N) time, O(N) space"},
+{id:"brackets",t:"Brackets",c:"Stacks",l:"E",m:"cod",s:"Return 1 if string S of ( ) [ ] { } is properly nested, else 0.",x:"\"{[()()]}\" → 1\n\"([)()]\" → 0",e:["Empty string → 1","Starts with a closer","Unclosed openers at the end"],h:["Push openers; a closer must match the top."],k:`fun solution(S: String): Int {
+    val stack = ArrayDeque<Char>()
+    val pair = mapOf(')' to '(', ']' to '[', '}' to '{')
+    for (ch in S) {
+        if (ch in "([{") stack.addLast(ch)
+        else if (stack.removeLastOrNull() != pair[ch]) return 0
+    }
+    return if (stack.isEmpty()) 1 else 0
+}`,cx:"O(N) time, O(N) space"},
+{id:"fish",t:"Fish",c:"Stacks",l:"E",m:"cod",s:"Fish P has size A[P] and direction B[P] (0 upstream, 1 downstream). When an upstream fish meets a downstream one, the bigger eats the smaller. Return how many survive.",x:"A=[4, 3, 2, 1, 5], B=[0, 1, 0, 0, 0] → 2",e:["All same direction","Downstream fish at the end never meet anyone"],h:["Keep a stack of downstream fish; each upstream fish fights the stack top."],k:`fun solution(A: IntArray, B: IntArray): Int {
+    val down = ArrayDeque<Int>(); var alive = 0
+    for (i in A.indices) {
+        if (B[i] == 1) down.addLast(A[i])
+        else {
+            while (down.isNotEmpty() && down.last() < A[i]) down.removeLast()
+            if (down.isEmpty()) alive++
+        }
+    }
+    return alive + down.size
+}`,cx:"O(N) time"},
+{id:"stonewall",t:"Stone wall",c:"Stacks",l:"M",m:"cod",s:"H[i] is the wall height at segment i. Return the minimum number of rectangular blocks needed to build it.",x:"[8, 8, 5, 7, 9, 8, 7, 4, 8] → 7",e:["All equal heights → 1","Strictly increasing","Strictly decreasing"],h:["Keep a monotonic stack of open block heights.","A new block is needed only when the height isn't already open."],k:`fun solution(H: IntArray): Int {
+    val st = ArrayDeque<Int>(); var blocks = 0
+    for (h in H) {
+        while (st.isNotEmpty() && st.last() > h) st.removeLast()
+        if (st.isEmpty() || st.last() < h) { st.addLast(h); blocks++ }
+    }
+    return blocks
+}`,cx:"O(N) time"},
+{id:"equileader",t:"Equi leader",c:"Leader",l:"M",m:"cod",s:"A leader occurs in more than half of a sequence. Count split points S where both A[0..S] and A[S+1..N−1] have the same leader.",x:"[4, 3, 4, 4, 4, 2] → 2",e:["No overall leader → 0","N = 1","All values equal"],h:["Any equi leader must be the overall leader.","Find it with Boyer–Moore voting, then sweep with a running count."],k:`fun solution(A: IntArray): Int {
+    var cand = 0; var cnt = 0
+    for (x in A) { if (cnt == 0) { cand = x; cnt = 1 } else if (x == cand) cnt++ else cnt-- }
+    val total = A.count { it == cand }
+    if (total * 2 <= A.size) return 0
+    var left = 0; var res = 0
+    for (s in 0 until A.size - 1) {
+        if (A[s] == cand) left++
+        val right = total - left
+        if (left * 2 > s + 1 && right * 2 > A.size - s - 1) res++
+    }
+    return res
+}`,cx:"O(N) time, O(1) space"},
+{id:"maxprofit",t:"Max profit",c:"Max slice",l:"E",m:"cod",s:"A[i] is a stock price on day i. Return the maximum profit from one buy then one later sell, or 0.",x:"[23171, 21011, 21123, 21366, 21013, 21367] → 356",e:["Empty array","Only falling prices → 0"],h:["Track the minimum seen so far."],k:`fun solution(A: IntArray): Int {
+    var minP = Int.MAX_VALUE; var best = 0
+    for (p in A) { minP = minOf(minP, p); best = maxOf(best, p - minP) }
+    return best
+}`,cx:"O(N) time, O(1) space"},
+{id:"maxslice",t:"Max slice sum",c:"Max slice",l:"E",m:"cod",s:"Return the maximum sum of any non-empty contiguous slice of A.",x:"[3, 2, −6, 4, 0] → 5\n[−10] → −10",e:["All negatives (answer is the largest single value)","Single element"],h:["Kadane: best slice ending here = max(A[i], previous + A[i])."],k:`fun solution(A: IntArray): Int {
+    var cur = A[0]; var best = A[0]
+    for (i in 1 until A.size) { cur = maxOf(A[i], cur + A[i]); best = maxOf(best, cur) }
+    return best
+}`,cx:"O(N) time, O(1) space"},
+{id:"maxdouble",t:"Max double slice sum",c:"Max slice",l:"M",m:"cod",s:"For X < Y < Z, the double slice sum is A[X+1..Y−1] + A[Y+1..Z−1]. Return the maximum.",x:"[3, 2, 6, −1, 4, 5, −1, 2] → 17",e:["N = 3 → 0","All negatives → 0"],h:["Best sum ending at i from the left, best sum starting at i from the right, then pick Y."],k:`fun solution(A: IntArray): Int {
+    val n = A.size
+    val L = IntArray(n); val R = IntArray(n)
+    for (i in 1 until n - 1) L[i] = maxOf(0, L[i - 1] + A[i])
+    for (i in n - 2 downTo 1) R[i] = maxOf(0, R[i + 1] + A[i])
+    var best = 0
+    for (y in 1 until n - 1) best = maxOf(best, L[y - 1] + R[y + 1])
+    return best
+}`,cx:"O(N) time, O(N) space"},
+{id:"factors",t:"Count factors",c:"Math",l:"E",m:"cod",s:"Return the number of divisors of positive int N.",x:"24 → 8",e:["N = 1","Perfect squares","N = Int.MAX_VALUE (i·i overflows Int)"],h:["Divisors pair up around √N."],k:`fun solution(N: Int): Int {
+    var count = 0; var i = 1L
+    while (i * i < N) { if (N % i == 0L) count += 2; i++ }
+    if (i * i == N.toLong()) count++
+    return count
+}`,cx:"O(√N) time"},
+{id:"lis",t:"Longest increasing subsequence",c:"DP",l:"H",m:"cod",s:"Return the length of the longest strictly increasing subsequence of nums (N up to 100,000).",x:"[10, 9, 2, 5, 3, 7, 101, 18] → 4",e:["Empty → 0","All equal → 1","Already sorted"],h:["O(N²) DP is too slow at this size.","Keep tails[k] = smallest tail of an increasing run of length k+1; binary search."],k:`fun lengthOfLIS(nums: IntArray): Int {
+    val tails = ArrayList<Int>()
+    for (x in nums) {
+        var lo = 0; var hi = tails.size
+        while (lo < hi) { val mid = (lo + hi) ushr 1; if (tails[mid] < x) lo = mid + 1 else hi = mid }
+        if (lo == tails.size) tails.add(x) else tails[lo] = x
+    }
+    return tails.size
+}`,cx:"O(N log N) time"},
+{id:"coins",t:"Coin change",c:"DP",l:"M",m:"cod",s:"Return the fewest coins needed to make amount, or −1 if impossible. Unlimited coins of each denomination.",x:"coins=[1, 2, 5], amount=11 → 3\ncoins=[2], amount=3 → −1",e:["amount = 0 → 0","Coin bigger than amount","Unreachable amount"],h:["dp[a] = min over coins c of dp[a − c] + 1."],k:`fun coinChange(coins: IntArray, amount: Int): Int {
+    val dp = IntArray(amount + 1) { Int.MAX_VALUE }; dp[0] = 0
+    for (a in 1..amount) for (c in coins)
+        if (c <= a && dp[a - c] != Int.MAX_VALUE) dp[a] = minOf(dp[a], dp[a - c] + 1)
+    return if (dp[amount] == Int.MAX_VALUE) -1 else dp[amount]
+}`,cx:"O(amount × coins) time"},
+{id:"islands",t:"Number of islands",c:"Graphs",l:"M",m:"cod",s:"Given a grid of '1' (land) and '0' (water), count islands connected up/down/left/right.",x:"11000\n11000\n00100\n00011 → 3",e:["Empty grid","All water","One big island (recursion depth: prefer BFS)"],h:["Flood-fill each new land cell and mark it visited."],k:`fun numIslands(grid: Array<CharArray>): Int {
+    val h = grid.size; if (h == 0) return 0; val w = grid[0].size
+    val dirs = arrayOf(intArrayOf(1, 0), intArrayOf(-1, 0), intArrayOf(0, 1), intArrayOf(0, -1))
+    var count = 0
+    for (r in 0 until h) for (c in 0 until w) {
+        if (grid[r][c] != '1') continue
+        count++
+        val q = ArrayDeque<Pair<Int, Int>>(); q.add(r to c); grid[r][c] = '0'
+        while (q.isNotEmpty()) {
+            val (y, x) = q.removeFirst()
+            for (d in dirs) {
+                val ny = y + d[0]; val nx = x + d[1]
+                if (ny in 0 until h && nx in 0 until w && grid[ny][nx] == '1') { grid[ny][nx] = '0'; q.add(ny to nx) }
+            }
+        }
+    }
+    return count
+}`,cx:"O(H·W) time"},
+{id:"rotsearch",t:"Search in rotated sorted array",c:"Binary search",l:"M",m:"cod",s:"A sorted array of distinct ints was rotated at an unknown pivot. Return the index of target or −1 in O(log N).",x:"[4, 5, 6, 7, 0, 1, 2], target 0 → 4",e:["Not rotated","Single element","Target absent"],h:["One half around mid is always sorted; check whether target lies in it."],k:`fun search(nums: IntArray, target: Int): Int {
+    var lo = 0; var hi = nums.size - 1
+    while (lo <= hi) {
+        val mid = (lo + hi) ushr 1
+        if (nums[mid] == target) return mid
+        if (nums[lo] <= nums[mid]) {
+            if (target >= nums[lo] && target < nums[mid]) hi = mid - 1 else lo = mid + 1
+        } else {
+            if (target > nums[mid] && target <= nums[hi]) lo = mid + 1 else hi = mid - 1
+        }
+    }
+    return -1
+}`,cx:"O(log N) time"},
+{id:"precedence",t:"Word from precedence rules",c:"Graphs",l:"M",m:"live",s:"You get rules like \"P>E\", meaning letter P is directly followed by E. Rebuild the word. (Reported in a real Toptal live round. Requirements are vague on purpose: ask what happens with cycles, gaps or several chains.)",x:"[\"P>E\", \"E>R\", \"R>U\"] → \"PERU\"\n[\"I>N\", \"A>I\", \"P>A\", \"S>P\"] → \"SPAIN\"",e:["Rules out of order","Single rule","Empty input","Cycle or two separate chains: ask"],h:["Map each letter to its successor and track which letters have a predecessor.","The start is the letter with no predecessor."],k:`fun findWord(rules: List<String>): String {
+    val next = HashMap<Char, Char>(); val hasPrev = HashSet<Char>()
+    for (r in rules) { next[r[0]] = r[2]; hasPrev.add(r[2]) }
+    var cur = next.keys.firstOrNull { it !in hasPrev } ?: return ""
+    val sb = StringBuilder().append(cur)
+    while (true) { cur = next[cur] ?: break; sb.append(cur) }
+    return sb.toString()
+}`,cx:"O(N) time"},
+{id:"twosum",t:"Two sum",c:"Hashing",l:"E",m:"live",s:"Return the indices of the two numbers that add up to target. Ask: exactly one answer? Can I use the same element twice? Sorted?",x:"[2, 7, 11, 15], 9 → [0, 1]",e:["Duplicates like [3, 3], 6","Negative numbers","No answer"],h:["Store value → index while scanning; look up target − x."],k:`fun twoSum(nums: IntArray, target: Int): IntArray {
+    val seen = HashMap<Int, Int>()
+    for ((i, x) in nums.withIndex()) {
+        seen[target - x]?.let { return intArrayOf(it, i) }
+        seen[x] = i
+    }
+    return intArrayOf()
+}`,cx:"O(N) time, O(N) space"},
+{id:"pal2",t:"Palindrome with one deletion",c:"Two pointers",l:"E",m:"live",s:"Return true if s can be a palindrome after deleting at most one character.",x:"\"aba\" → true\n\"abca\" → true\n\"abc\" → false",e:["Empty string","Mismatch near the middle","Ask: case and non-letters?"],h:["Two pointers; on the first mismatch try skipping either side once."],k:`fun validPalindrome(s: String): Boolean {
+    fun isPal(a: Int, b: Int): Boolean {
+        var l = a; var r = b
+        while (l < r) { if (s[l] != s[r]) return false; l++; r-- }
+        return true
+    }
+    var l = 0; var r = s.length - 1
+    while (l < r) {
+        if (s[l] != s[r]) return isPal(l + 1, r) || isPal(l, r - 1)
+        l++; r--
+    }
+    return true
+}`,cx:"O(N) time"},
+{id:"longsub",t:"Longest substring without repeats",c:"Sliding window",l:"M",m:"live",s:"Return the length of the longest substring of s with no repeated characters.",x:"\"abcabcbb\" → 3\n\"pwwkew\" → 3",e:["Empty string","All same char","Repeat outside the current window (\"abba\")"],h:["Sliding window with last-seen index per char.","Move start only forward."],k:`fun lengthOfLongestSubstring(s: String): Int {
+    val last = HashMap<Char, Int>(); var start = 0; var best = 0
+    for ((i, ch) in s.withIndex()) {
+        val prev = last[ch]
+        if (prev != null && prev >= start) start = prev + 1
+        last[ch] = i
+        best = maxOf(best, i - start + 1)
+    }
+    return best
+}`,cx:"O(N) time"},
+{id:"anagrams",t:"Group anagrams",c:"Hashing",l:"M",m:"live",s:"Group a list of words into lists of anagrams. Ask: case-sensitive? Output order?",x:"[eat, tea, tan, ate, nat, bat] → [[eat, tea, ate], [tan, nat], [bat]]",e:["Empty list","Empty strings","Ask about Unicode"],h:["Key each word by its sorted letters (or a 26-count signature)."],k:`fun groupAnagrams(words: List<String>): List<List<String>> =
+    words.groupBy { it.toCharArray().sorted().joinToString("") }.values.toList()`,cx:"O(N · K log K) time"},
+{id:"merge",t:"Merge intervals",c:"Sorting",l:"M",m:"live",s:"Merge all overlapping intervals. Ask: do touching intervals like [1,4] and [4,5] merge?",x:"[[1,3],[2,6],[8,10],[15,18]] → [[1,6],[8,10],[15,18]]",e:["Unsorted input","One interval inside another","Empty list"],h:["Sort by start, then extend or append."],k:`fun merge(intervals: List<IntArray>): List<IntArray> {
+    if (intervals.isEmpty()) return emptyList()
+    val sorted = intervals.sortedBy { it[0] }
+    val out = mutableListOf(sorted[0].copyOf())
+    for (iv in sorted.drop(1)) {
+        val last = out.last()
+        if (iv[0] <= last[1]) last[1] = maxOf(last[1], iv[1]) else out.add(iv.copyOf())
+    }
+    return out
+}`,cx:"O(N log N) time"},
+{id:"topk",t:"Top K frequent elements",c:"Hashing",l:"M",m:"live",s:"Return the k most frequent values. Ask how ties are broken.",x:"[1, 1, 1, 2, 2, 3], k=2 → [1, 2]",e:["k equals the number of distinct values","All unique"],h:["Count, then bucket by frequency to beat O(N log N)."],k:`fun topKFrequent(nums: IntArray, k: Int): List<Int> {
+    val freq = nums.toList().groupingBy { it }.eachCount()
+    val buckets = Array(nums.size + 1) { mutableListOf<Int>() }
+    for ((v, f) in freq) buckets[f].add(v)
+    val out = ArrayList<Int>()
+    for (f in nums.size downTo 1) for (v in buckets[f]) { if (out.size == k) return out; out.add(v) }
+    return out
+}`,cx:"O(N) time"},
+{id:"kth",t:"Kth largest element",c:"Heaps",l:"M",m:"live",s:"Return the kth largest element of nums.",x:"[3, 2, 1, 5, 6, 4], k=2 → 5",e:["Duplicates count separately","k = 1 or k = N"],h:["Min-heap of size k."],k:`fun findKthLargest(nums: IntArray, k: Int): Int {
+    val pq = java.util.PriorityQueue<Int>()
+    for (x in nums) { pq.add(x); if (pq.size > k) pq.poll() }
+    return pq.peek()
+}`,cx:"O(N log K) time"},
+{id:"lru",t:"LRU cache",c:"Design",l:"M",m:"live",s:"Design a cache with get(key) and put(key, value) in O(1) that evicts the least recently used entry at capacity. Expect the follow-up: build it without LinkedHashMap (hash map + doubly linked list).",x:"cap 2: put(1,1) put(2,2) get(1)=1 put(3,3) get(2)=−1",e:["Capacity 1","put on an existing key refreshes it","get refreshes recency"],h:["LinkedHashMap with accessOrder = true and removeEldestEntry."],k:`class LRUCache(private val capacity: Int) {
+    private val map = object : LinkedHashMap<Int, Int>(16, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<Int, Int>?) = size > capacity
+    }
+    fun get(key: Int): Int = map[key] ?: -1
+    fun put(key: Int, value: Int) { map[key] = value }
+}`,cx:"O(1) per operation"},
+{id:"words",t:"Most frequent words",c:"Strings",l:"E",m:"live",s:"Given a block of text, return the k most frequent words with counts. Deliberately vague: clarify case, punctuation, apostrophes and tie order before coding.",x:"\"The cat and the hat. The end!\", k=2 → [(the, 3), (and, 1)]",e:["Empty text","Punctuation glued to words","Ties: alphabetical?"],h:["Normalise, tokenise with a regex, count, sort by count desc then word."],k:`fun topWords(text: String, k: Int): List<Pair<String, Int>> =
+    Regex("[a-z']+").findAll(text.lowercase())
+        .map { it.value.trim('\\'') }.filter { it.isNotEmpty() }
+        .groupingBy { it }.eachCount()
+        .entries.sortedWith(compareByDescending<Map.Entry<String, Int>> { it.value }.thenBy { it.key })
+        .take(k).map { it.key to it.value }`,cx:"O(N + U log U) time"},
+{id:"spiral",t:"Spiral matrix",c:"Arrays",l:"E",m:"live",s:"Return all elements of an M×N matrix in spiral order.",x:"[[1,2,3],[4,5,6],[7,8,9]] → [1,2,3,6,9,8,7,4,5]",e:["Single row","Single column","Empty matrix"],h:["Shrink four boundaries; guard the bottom and left passes."],k:`fun spiral(m: Array<IntArray>): List<Int> {
+    val out = ArrayList<Int>(); if (m.isEmpty()) return out
+    var top = 0; var bottom = m.size - 1; var left = 0; var right = m[0].size - 1
+    while (top <= bottom && left <= right) {
+        for (c in left..right) out.add(m[top][c]); top++
+        for (r in top..bottom) out.add(m[r][right]); right--
+        if (top <= bottom) { for (c in right downTo left) out.add(m[bottom][c]); bottom-- }
+        if (left <= right) { for (r in bottom downTo top) out.add(m[r][left]); left++ }
+    }
+    return out
+}`,cx:"O(M·N) time"},
+{id:"courses",t:"Course schedule",c:"Graphs",l:"M",m:"live",s:"n courses and prerequisite pairs [a, b] (take b before a). Can all courses be finished? Follow-up: return an order.",x:"n=2, [[1,0]] → true\nn=2, [[1,0],[0,1]] → false",e:["No prerequisites","Self-loop","Disconnected groups"],h:["Kahn's algorithm: repeatedly take nodes with in-degree 0."],k:`fun canFinish(n: Int, prereq: Array<IntArray>): Boolean {
+    val adj = Array(n) { mutableListOf<Int>() }; val indeg = IntArray(n)
+    for ((a, b) in prereq) { adj[b].add(a); indeg[a]++ }
+    val q = ArrayDeque((0 until n).filter { indeg[it] == 0 })
+    var done = 0
+    while (q.isNotEmpty()) {
+        val u = q.removeFirst(); done++
+        for (v in adj[u]) if (--indeg[v] == 0) q.addLast(v)
+    }
+    return done == n
+}`,cx:"O(V + E) time"},
+{id:"searchvm",t:"Debounced search ViewModel",c:"Android",l:"M",m:"live",s:"Write a ViewModel that exposes search results as StateFlow. Debounce typing by 300 ms, ignore blank queries, cancel stale requests, and surface loading and error states.",x:"Typing \"kot\" then \"kotlin\" quickly makes one request, for \"kotlin\".",e:["Blank or whitespace query","Repository throws","Rotation must not refetch"],h:["MutableStateFlow for the query → debounce → distinctUntilChanged → flatMapLatest.","stateIn with WhileSubscribed(5000) survives configuration changes."],k:`class SearchViewModel(private val repo: SearchRepository) : ViewModel() {
+    private val query = MutableStateFlow("")
+
+    val state: StateFlow<UiState> = query
+        .debounce(300)
+        .map { it.trim() }
+        .distinctUntilChanged()
+        .flatMapLatest { q ->
+            if (q.isEmpty()) flowOf(UiState.Idle)
+            else flow {
+                emit(UiState.Loading)
+                emit(UiState.Data(repo.search(q)))
+            }.catch { emit(UiState.Error(it.message ?: "Something went wrong")) }
+        }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), UiState.Idle)
+
+    fun onQueryChange(q: String) { query.value = q }
+}`,cx:"flatMapLatest cancels the previous request when a new query arrives"},
+{id:"retry",t:"Retry with exponential backoff",c:"Android",l:"M",m:"live",s:"Write a suspend helper that retries a block up to N times with exponential backoff. It must not swallow coroutine cancellation.",x:"retry(times = 3) { api.fetch() } waits 200 ms, then 400 ms, between attempts.",e:["CancellationException must be rethrown","times = 1","Last failure must reach the caller"],h:["Loop times − 1 attempts in try/catch, then one final unguarded call."],k:`suspend fun <T> retry(
+    times: Int = 3, initialDelayMs: Long = 200, factor: Double = 2.0,
+    block: suspend () -> T
+): T {
+    var delayMs = initialDelayMs
+    repeat(times - 1) {
+        try { return block() }
+        catch (e: CancellationException) { throw e }
+        catch (e: Exception) { /* log and retry */ }
+        delay(delayMs)
+        delayMs = (delayMs * factor).toLong()
+    }
+    return block()
+}`,cx:"Total wait grows geometrically; consider a cap and jitter"}];
+
+const CARDS=[
+["Process","How long does the full Toptal screening take?","Toptal says 2–5 weeks in total (older pages said 3–8). The test project alone takes 1–3 weeks."],
+["Process","What is in the Codility round?","Usually 3 tasks in about 90 minutes, in a language you pick, graded on hidden correctness and performance tests."],
+["Process","Two correct vs three partial Codility answers?","Candidates report that two fully correct solutions beat three partial ones. Finish and test before moving on."],
+["Process","What do live-screening problems usually look like?","Often two 15-minute problems or one 30-minute problem, with your screen shared and requirements left vague on purpose."],
+["Process","What is assessed in the test project?","Competence, thoroughness, professionalism (deadlines, updates) and integrity, plus a review call defending your decisions."],
+["Kotlin","val vs const val?","val is a read-only reference set at runtime. const val is a compile-time constant (primitives or String, top level or object), inlined at call sites."],
+["Kotlin","What does a data class generate?","equals/hashCode/toString from primary-constructor properties, componentN() and copy(). Properties in the class body are excluded."],
+["Kotlin","sealed class vs enum?","Enum: a fixed set of single instances. Sealed: a fixed set of subtypes that each carry their own state. Both give exhaustive when."],
+["Kotlin","inline + reified?","inline copies the lambda into the call site (no allocation, allows non-local return). reified keeps the generic type at runtime, e.g. T::class."],
+["Kotlin","let / run / apply / also / with?","let(it, returns lambda) · run(this, returns lambda) · apply(this, returns receiver) · also(it, returns receiver) · with(arg, this, returns lambda)."],
+["Kotlin","lateinit vs by lazy?","lateinit: var, non-primitive, set later, throws if read early. lazy: val, computed on first access, synchronized by default."],
+["Kotlin","Sequence vs List operations?","List ops are eager and create intermediate lists. Sequences are lazy and per-element, which pays off for long chains or early exit (first, take)."],
+["Kotlin","Variance: out vs in?","out T = producer, covariant (List<out T>). in T = consumer, contravariant (Comparator<in T>). Consumer in, producer out."],
+["Kotlin","What is a value (inline) class?","@JvmInline value class wraps one value for type safety without allocation in most cases, e.g. value class UserId(val v: String)."],
+["Kotlin","Why prefer IntArray over Array<Int> in algorithms?","IntArray is a primitive int[]; Array<Int> boxes every element. That is slower and uses more memory."],
+["Coroutines","launch vs async?","launch returns a Job (fire and forget). async returns Deferred<T>; you await() it. Both follow structured concurrency."],
+["Coroutines","Dispatchers.Main / IO / Default?","Main: UI. IO: blocking I/O on a large elastic pool. Default: CPU work, pool sized to the cores."],
+["Coroutines","What is structured concurrency?","Coroutines live in a scope; a parent waits for its children, cancellation flows down, failure flows up. No leaks."],
+["Coroutines","Job vs SupervisorJob?","With Job, a failing child cancels its parent and siblings. With SupervisorJob, failures stay with the child (viewModelScope uses one)."],
+["Coroutines","Why rethrow CancellationException?","Cancellation is cooperative and signalled by that exception. Swallowing it keeps a cancelled coroutine running."],
+["Coroutines","withContext vs launch(Dispatchers.IO)?","withContext switches context and returns a result sequentially. launch starts a concurrent child."],
+["Coroutines","How is an exception in async handled?","It's stored in the Deferred and thrown on await(). It still cancels the parent unless the parent uses a SupervisorJob."],
+["Flow","Cold Flow vs hot StateFlow/SharedFlow?","A cold flow runs for each collector. StateFlow is hot, always has a value and conflates. SharedFlow is hot with configurable replay and buffer."],
+["Flow","flatMapLatest vs flatMapConcat vs flatMapMerge?","Latest cancels the previous inner flow. Concat runs them one after another. Merge runs them concurrently."],
+["Flow","stateIn(WhileSubscribed(5000))?","Keeps the upstream alive 5 s after the last collector leaves, so a rotation doesn't restart work but the background stops."],
+["Flow","How do you collect safely in a lifecycle?","repeatOnLifecycle(STARTED) in Views, or collectAsStateWithLifecycle() in Compose."],
+["Flow","When do you use SharedFlow or Channel for UI events?","For one-off events (navigation, snackbars). A Channel with receiveAsFlow delivers each event once; many teams model events as state instead."],
+["Compose","What is recomposition?","Re-running composables whose read state changed. Compose skips calls whose stable parameters are unchanged."],
+["Compose","remember vs rememberSaveable?","remember survives recomposition. rememberSaveable also survives configuration change and process death through the saved state Bundle."],
+["Compose","What is state hoisting?","Move state up to the caller: the composable takes a value and an onValueChange. That makes it stateless, reusable and testable."],
+["Compose","LaunchedEffect vs SideEffect vs DisposableEffect?","LaunchedEffect: coroutine tied to keys. SideEffect: runs after every successful recomposition. DisposableEffect: setup plus onDispose cleanup."],
+["Compose","derivedStateOf?","Derives state that only triggers recomposition when the result changes, e.g. showButton = listState.firstVisibleItemIndex > 0."],
+["Compose","Stable vs unstable types?","Compose can skip a composable only if its parameters are stable. Mutable collections and classes from other modules can be unstable; use immutable types or @Immutable/@Stable."],
+["Compose","Why use keys in LazyColumn items?","Stable keys keep item state and animations correct when the list changes, and avoid needless recomposition."],
+["Android","Activity lifecycle order?","onCreate → onStart → onResume → onPause → onStop → onDestroy (onRestart before onStart when it comes back)."],
+["Android","How does a ViewModel survive rotation?","The ViewModelStore is kept across configuration changes by the ViewModelStoreOwner. It's cleared only on a real finish."],
+["Android","How do you handle process death?","SavedStateHandle in the ViewModel, rememberSaveable in UI, persistent data in Room or DataStore. Test with 'Don't keep activities'."],
+["Android","WorkManager vs a foreground service?","WorkManager: deferrable, guaranteed work with constraints that survives reboot. Foreground service: ongoing user-visible work, such as charging-session tracking."],
+["Android","What causes an ANR?","The main thread blocked for about 5 s on input, or a BroadcastReceiver running too long. Move I/O and heavy work off Main."],
+["Android","How do you catch memory leaks?","LeakCanary. Usual causes: holding Activity or View references in long-lived objects, listeners not removed, static contexts."],
+["Android","Room: why Flow return types?","Queries returning Flow re-emit automatically when the observed tables change: a reactive single source of truth."],
+["Android","DataStore vs SharedPreferences?","DataStore is async (coroutines and Flow), transactional and safe on the main thread. SharedPreferences has synchronous APIs that can block."],
+["Android","What does R8 do?","Shrinking, obfuscation and optimisation. Keep rules protect reflection-based code (Gson models, for example)."],
+["Android","Runtime permissions best practice?","Ask in context with the Activity Result API, explain the reason, handle 'denied' and 'don't ask again', and request the minimum."],
+["Architecture","Clean Architecture layers on Android?","Presentation (UI + ViewModel) → Domain (use cases, models, repository interfaces) → Data (repository implementations, network, DB). Dependencies point inward."],
+["Architecture","MVVM vs MVI?","MVVM: the ViewModel exposes observable state and methods. MVI: a single immutable state plus intents reduced by a reducer, giving predictable unidirectional flow."],
+["Architecture","Why use a repository?","It abstracts the data sources, decides between cache and network, and gives domain and UI one source of truth."],
+["Architecture","How does offline-first work?","The UI reads from the local DB only. Sync writes network results into the DB. Writes are queued (WorkManager) and reconciled."],
+["Architecture","Why modularise?","Faster builds, enforced boundaries, team ownership, feature isolation. Typical: :app, :core:*, :feature:*."],
+["Architecture","Hilt scopes?","@Singleton (app), @ActivityRetainedScoped, @ViewModelScoped, @ActivityScoped, @FragmentScoped. Match the scope to the object's lifetime."],
+["Architecture","How do you design real-time updates (e.g. EV charger status)?","WebSocket or SSE when the app is in the foreground, FCM push in the background. Reconnect with backoff, dedupe by event id, show the cached state in the DB."],
+["Testing","Unit-testing coroutines?","runTest with a StandardTestDispatcher; set Dispatchers.Main through a test rule; advanceUntilIdle(). Turbine for Flow."],
+["Testing","Fake vs mock?","A fake is a working lightweight implementation (in-memory repo). A mock verifies interactions. Prefer fakes for state-based tests."],
+["Testing","What belongs in a Compose UI test?","createComposeRule, find by semantics (testTag, text), perform actions, assert. Keep logic in the ViewModel and unit-test it there."],
+["Performance","How do you find jank?","Android Studio profiler, Perfetto system traces, JankStats, Macrobenchmark. Baseline Profiles improve startup."],
+["Performance","How do you speed up cold start?","Defer initialisation (App Startup, lazy), avoid main-thread I/O, add Baseline Profiles, keep Application.onCreate light."],
+["Security","Where do you store tokens securely?","EncryptedSharedPreferences, or DataStore with keys in the Android Keystore. Never hardcode secrets in the APK."],
+["Security","What is certificate pinning?","Trusting only specific certificates or public keys for your host (OkHttp CertificatePinner or network security config). It blocks MITM but needs a rotation plan."],
+["CS","Complexity targets for N = 100,000 within ~1 s?","O(N log N) or better. O(N²) = 10¹⁰ operations, which times out."],
+["CS","HashMap average and worst case?","O(1) average for get and put; worst case O(N) with collisions (Java 8+ treeifies buckets to O(log N))."],
+["CS","When do you use two pointers vs a sliding window?","Two pointers: sorted arrays, pairs, palindromes. Sliding window: the best contiguous subarray or substring under a constraint."],
+["CS","When to choose BFS over DFS?","BFS: shortest path in unweighted graphs, level order. DFS: exhaustive search, topological order, connected components (watch recursion depth)."],
+["CS","Prefix sums: what for?","O(1) range-sum queries after O(N) precomputation: sum(l..r) = pre[r+1] − pre[l]."],
+["CS","What overflow traps does Kotlin have?","Int is 32-bit and wraps silently. Use Long for sums and products, (lo + hi) ushr 1 for midpoints, and i * i < n with Long i."],
+["CS","Boyer–Moore majority vote?","Keep a candidate and a counter: same value +1, other −1, replace at 0. Then verify the candidate's count. O(N), O(1) space."]];
+
+const QS=[
+["intro","Intro","Tell me about yourself.","60–90 seconds: current role → 2 strongest achievements with numbers → what you want next and why Toptal. No life story."],
+["intro","Intro","Walk me through your most recent project.","Context, your role, the architecture, the hardest problem, the measurable result. Name the technologies."],
+["intro","Intro","Why do you want to join Toptal?","Remote, high-calibre clients, wanting to work on varied products. Show you've thought about freelancing, not just the brand."],
+["intro","Intro","Why freelance instead of a full-time job?","Positive reasons: variety, ownership, working directly with clients. Show stability: you can commit 20–40 h a week reliably."],
+["intro","Intro","How many hours per week can you commit, and when can you start?","A concrete number and date. Mention time-zone overlap (Cairo is UTC+2, which works well for European clients and gives some overlap with the US East Coast)."],
+["intro","Intro","What are your rate expectations?","Give a researched range with confidence; don't apologise. Have a number ready."],
+["star","Experience","Describe the most technically challenging problem you've solved.","STAR. Make the difficulty clear, show your reasoning and the alternatives you rejected, and finish with a measurable outcome."],
+["star","Experience","Tell me about a time you disagreed with a technical decision.","Respectful disagreement backed by data, then a decision and commitment. No blaming."],
+["star","Experience","Tell me about a production incident you handled.","Detection, triage, communication, fix, postmortem and prevention. Shows calm and ownership."],
+["star","Experience","Describe a time you missed a deadline or a project went wrong.","Own it, explain what you learned, what you changed, and how you communicated early."],
+["star","Experience","How have you improved app performance or stability?","Specific metrics: crash-free rate, startup time, ANRs. Tools used, before and after."],
+["star","Leadership","How do you mentor junior developers?","Code reviews, pairing, clear standards, growing autonomy. Give one concrete example."],
+["star","Leadership","Tell me about leading a team through a big architectural change.","Why the change, the migration plan, the risk control (incremental, feature flags), buy-in, and the results."],
+["star","Leadership","How do you handle a team member who isn't performing?","Private, early, specific feedback; understand the cause; set a support plan; follow up."],
+["client","Client","A client asks for a feature you think is a bad idea. What do you do?","Understand the goal behind the request, explain the risks with alternatives, and respect their decision if they still want it. Document it."],
+["client","Client","The requirements are unclear and the client is unavailable. What do you do?","Write down assumptions, build the reversible parts first, send a short written summary with questions, and avoid blocking."],
+["client","Client","How do you keep a remote client updated?","A regular async cadence (daily or bi-weekly notes), demos, early flags on risk, clear estimates with ranges."],
+["client","Client","How do you estimate a feature?","Break it down, add unknowns as explicit risk, give a range, re-estimate as you learn. Mention spikes for unknown tech."],
+["client","Client","You find a serious bug in code that's already shipped. What do you do?","Assess impact, tell the client promptly with a plan, hotfix with a test, explain prevention."],
+["tech","Technical","Explain Clean Architecture to a non-technical client.","An analogy plus the business benefit: easier to change, test and hand over. Check the jargon level."],
+["tech","Technical","How would you architect a real-time EV charging app?","Layers, offline cache, WebSocket with fallback, push, state machine for a session, payments, testing. Talk through trade-offs."],
+["tech","Technical","Jetpack Compose vs XML views: when would you still pick views?","Legacy screens, specific custom views, team skills. Describe a gradual interop migration."],
+["tech","Technical","How do you make sure code quality on a project you own?","CI, lint/detekt, tests, code review standards, architecture guidelines, monitoring (Crashlytics)."],
+["tech","Technical","How do you secure a fintech app?","Keystore, encrypted storage, pinning, root detection, no secrets in the APK, server-side validation, obfuscation, audits."],
+["tech","Technical","Explain coroutines to a junior developer.","Lightweight, suspendable, structured; one example with viewModelScope and withContext(IO)."],
+["self","Self","What is your biggest weakness?","A real but manageable one, plus the concrete system you use to handle it."],
+["self","Self","Where do you want to be in 3 years?","Growth in depth or leadership consistent with freelancing: bigger systems, mentoring, product impact."],
+["self","Self","What's something you learned recently?","A real topic, how you learned it, how you applied it."]];
+
+const PHRASES=[
+["Clarifying the problem",["Before I start, can I confirm the input format?","What size can the input reach? That changes which approach I'd pick.","Should I handle invalid input, or can I assume it's well-formed?","For ties, is any order fine, or should it be stable or sorted?","Just to check I understood: given X, the expected output is Y?"]],
+["Planning out loud",["My first idea is brute force at O(n²). It works but won't scale, so let me improve it.","I can trade memory for speed with a hash map here.","I'll sort first, which makes this O(n log n).","Let me walk through the example by hand before coding."]],
+["While coding",["I'm adding this guard for the empty case.","I'll name this clearly so it's easy to follow.","I'll write a quick version first, then clean it up."]],
+["When stuck",["Let me step back and think about what the bottleneck is.","Can I take thirty seconds to think quietly?","Would it help if I solved a simpler version first?","I'm considering two options; here's the trade-off."]],
+["Testing & wrapping up",["Let me trace it with the example to verify.","Edge cases I'd test: empty, single element, all duplicates, very large values.","Time is O(n) and space is O(n) because of the map.","If I had more time I'd refactor this part and add tests."]],
+["Talking to clients",["Here's what I understood the goal to be. Did I get it right?","I'd recommend option A because it's cheaper to change later, but here's what option B gives you.","I want to flag a risk early: …","Quick update: done X, working on Y, blocked on Z. Here is what I need from you."]]];
+
+const FILLERS=["um","uh","er","erm","like","you know","basically","actually","literally","i mean","kind of","sort of","so yeah"];
+
+const PROJ=[
+["Before coding",["Read the spec twice; list every requirement as a checkbox","Send clarifying questions on day 1 and confirm the deadline","Write a milestone plan with dates","Agree on how you'll send progress updates"]],
+["Architecture",["Clear layers: UI / ViewModel / domain / data","Dependency injection (Hilt or Koin), no singletons hidden in code","Unidirectional data flow with immutable UI state","Repository with a single source of truth (Room) if data persists","Modules only if they earn their keep for the project's size"]],
+["Quality",["Loading, empty, error and offline states for every screen","Input validation with friendly messages","Configuration change and process death handled","Accessibility: content descriptions, 48dp touch targets, dynamic font sizes","Dark theme works","No hard-coded strings; no secrets committed"]],
+["Tests & tooling",["Unit tests for ViewModels and use cases (runTest, Turbine)","Repository tests with fakes","At least a few Compose UI tests on the main flow","ktlint or detekt clean; no warnings","GitHub Actions running build and tests"]],
+["Delivery",["Small, meaningful commits with clear messages","README: setup, architecture diagram, decisions and trade-offs, what you'd do next","Screenshots or a short screen recording","Delivered before the deadline, with a short summary message"]]];
+
+const REVIEWQ=["Walk me through the architecture. Why these layers?","Why did you choose this library over the alternatives?","How does your app behave offline or on a slow network?","What happens on rotation and on process death?","Show me how you tested the trickiest logic.","Here's a bug we found. Why did it happen, and how would you fix it?","What would you change with another week?","How would this scale to 10× the data or users?","Where did you cut corners, and why?","How would another developer onboard to this code?"];
+
+const README=`# Project name
+
+One sentence: what it does and for whom.
+
+## Setup
+1. Requirements: Android Studio (version), JDK 17
+2. Clone, then add \`API_KEY=...\` to local.properties
+3. Run the app configuration, or ./gradlew installDebug
+
+## Architecture
+- UI: Jetpack Compose, unidirectional data flow, immutable UiState
+- Presentation: ViewModels exposing StateFlow
+- Domain: use cases and models (pure Kotlin)
+- Data: repository; Room is the single source of truth; Retrofit for the network
+- DI: Hilt
+
+## Key decisions and trade-offs
+- Chose X over Y because ...
+- Offline: ...
+- Error handling: ...
+
+## Testing
+- Unit: ViewModels and use cases (runTest, Turbine)
+- UI: main flow with Compose tests
+- Run: ./gradlew test connectedAndroidTest
+
+## What I'd do with more time
+- ...
+
+## Screenshots
+`;
+
+/* ================= STATE ================= */
+const KEY="tsp.v1",DKEY="tsp.drafts";
+const pad=n=>String(n).padStart(2,"0");
+const ds=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const today=()=>ds(new Date());
+const pd=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ds(d)};
+const dayDiff=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fresh=()=>({v:1,upd:0,start:today(),log:[],p:{},c:{},ck:{},sess:{},sp:[],pitch:"",custom:[]});
+let S=fresh();
+try{const r=JSON.parse(localStorage.getItem(KEY)||"null");if(r&&r.v===1)S=Object.assign(fresh(),r)}catch(e){}
+let DR={};try{DR=JSON.parse(localStorage.getItem(DKEY)||"{}")||{}}catch(e){}
+let DB=null,REF=null,TTS=null,DICT=null,SAMPLE=null,writing=false,pendingW=false,wTimer=0;
+const syncEl=document.getElementById("sync");
+function save(){S.upd=Date.now();if(S.log.length>1200)S.log=S.log.slice(-1200);if(S.sp.length>300)S.sp=S.sp.slice(-300);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}clearTimeout(wTimer);wTimer=setTimeout(push,1500)}
+function saveDr(){try{localStorage.setItem(DKEY,JSON.stringify(DR))}catch(e){}}
+async function push(){if(!REF)return;if(writing){pendingW=true;return}writing=true;try{await REF.set(JSON.parse(JSON.stringify(S)));syncEl.textContent="Synced to your account"}catch(e){syncEl.textContent="Saved in this browser"}writing=false;if(pendingW){pendingW=false;push()}}
+const allP=()=>P.concat(S.custom||[]);
+const findP=id=>allP().find(p=>p.id===id);
+const IV=[1,2,4,8,16,30,60];
+function gradeItem(o,q){o=o||{b:0,n:0};o.n=(o.n||0)+1;const t=today();if(q===0){o.b=0;o.due=addD(t,1)}else if(q===1){o.due=addD(t,1)}else if(q===2){o.b=Math.min(6,(o.b||0)+1);o.due=addD(t,IV[o.b])}else{o.b=Math.min(6,(o.b||0)+2);o.due=addD(t,IV[o.b])}o.last=t;return o}
+function logIt(k,id,r,m){S.log.push({d:today(),k,id,r:Math.round(r*100)/100,m:Math.round(m||0)})}
+const todayLog=()=>S.log.filter(x=>x.d===today());
+
+/* ================= DAILY SESSION ================= */
+function seedRand(str){let s=0;for(const ch of str)s=(s*31+ch.charCodeAt(0))%2147483647;s=s||7;return()=>(s=s*16807%2147483647)/2147483647}
+function pickProblem(mode,exclude){const t=today();const pool=allP().filter(p=>p.m===mode&&p.id!==exclude);const due=pool.filter(p=>S.p[p.id]&&S.p[p.id].due<=t).sort((a,b)=>S.p[a.id].b-S.p[b.id].b);if(due.length)return due[0].id;const lv={E:0,M:1,H:2};const unseen=pool.filter(p=>!S.p[p.id]).sort((a,b)=>lv[a.l]-lv[b.l]);if(unseen.length){const r=seedRand(t+mode);const easy=unseen.filter(p=>p.l===unseen[0].l);return easy[Math.floor(r()*easy.length)].id}return pool.sort((a,b)=>(S.p[a.id].b-S.p[b.id].b)||(S.p[a.id].last<S.p[b.id].last?-1:1))[0].id}
+function session(){const t=today();if(!S.sess[t]){const r=seedRand(t);const done=new Set(S.sp.slice(-40).map(x=>x.q));let cand=QS.filter(q=>!done.has(q[0]+q[2]));if(cand.length<2)cand=QS.slice();const q1=cand.splice(Math.floor(r()*cand.length),1)[0];const q2=cand[Math.floor(r()*cand.length)];S.sess[t]={code:pickProblem("cod"),live:pickProblem("live"),qs:[QS.indexOf(q1),QS.indexOf(q2)],ph:Math.floor(r()*PHRASES.length)};const keys=Object.keys(S.sess).sort();while(keys.length>30)delete S.sess[keys.shift()];save()}return S.sess[t]}
+const dueCards=()=>{const t=today();return CARDS.map((c,i)=>i).filter(i=>S.c[i]&&S.c[i].due<=t)};
+const newCards=()=>CARDS.map((c,i)=>i).filter(i=>!S.c[i]);
+function tasks(){const s=session(),tl=todayLog();const cardsDone=tl.filter(x=>x.k==="card").length;const target=Math.min(15,Math.max(8,dueCards().length+cardsDone));const lastMock=S.log.filter(x=>x.k==="mock").map(x=>x.d).sort().pop();const needMock=!lastMock||dayDiff(lastMock,today())>=7;
+const L=[
+{k:"cards",t:"Flashcards warm-up",d:cardsDone+" of "+target+" reviewed · spaced repetition across Kotlin, coroutines, Compose, architecture and CS",go:"#cards",done:cardsDone>=target,min:10},
+{k:"code",t:"Codility drill: "+(findP(s.code)||{}).t,d:"30-minute timer, write your own edge-case tests before revealing anything",go:"code:"+s.code,done:tl.some(x=>x.k==="code"&&x.id===s.code),min:30},
+{k:"live",t:"Live drill: "+(findP(s.live)||{}).t,d:"15 minutes, speak every step out loud, ask the AI interviewer clarifying questions",go:"live:"+s.live,done:tl.some(x=>x.k==="live"&&x.id===s.live),min:15},
+{k:"speak",t:"Speaking: 2 interview answers",d:"“"+QS[s.qs[0]][2]+"” and “"+QS[s.qs[1]][2]+"”",go:"speak:"+s.qs[0],done:tl.filter(x=>x.k==="speak").length>=2,min:10},
+{k:"phrase",t:"Phrasebook: "+PHRASES[s.ph][0],d:"Say each phrase aloud three times, then use one in today's live drill",go:"#speak",done:!!S.ck["ph:"+today()],min:5,manual:true}];
+if(needMock)L.push({k:"mock",t:"Weekly full Codility mock (90 min)",d:lastMock?"Last mock "+dayDiff(lastMock,today())+" days ago":"You haven't run one yet: this is the closest thing to the real test",go:"#mock",done:false,min:90});return L}
+
+/* ================= METRICS ================= */
+function mastery(ids,store){if(!ids.length)return 0;return ids.reduce((a,id)=>a+Math.min(4,(store[id]&&store[id].b)||0)/4,0)/ids.length}
+function ckPhase(n){const ph=PHASES[n-1];const items=ph.prep.length;let d=0;ph.prep.forEach((x,i)=>{if(S.ck["ph"+n+"-"+i])d++});return d/items}
+function speakScore(){const r=S.sp.slice(-20);if(!r.length)return 0;const avg=r.reduce((a,x)=>a+(x.s||0),0)/r.length/10;return avg*Math.min(1,S.sp.length/20)}
+function projScore(){let t=0,d=0;PROJ.forEach((g,gi)=>g[1].forEach((x,i)=>{t++;if(S.ck["pj"+gi+"-"+i])d++}));const r=REVIEWQ.filter((q,i)=>S.ck["rq"+i]).length;return(d/t)*.6+(r/REVIEWQ.length)*.4}
+function meters(){const cod=mastery(allP().filter(p=>p.m==="cod").map(p=>p.id),S.p),live=mastery(allP().filter(p=>p.m==="live").map(p=>p.id),S.p),cards=mastery(CARDS.map((c,i)=>i),S.c),sp=speakScore();
+return[["1 · Language & personality",sp*.75+ckPhase(1)*.25],["2 · Timed algorithms",cod*.8+ckPhase(2)*.2],["3 · Live screening",live*.5+cards*.3+ckPhase(3)*.2],["4 · Test project",projScore()*.8+ckPhase(4)*.2],["5 · Client readiness",sp*.5+ckPhase(5)*.5]]}
+const readiness=()=>{const m=meters(),w=[.2,.3,.25,.2,.05];return Math.round(m.reduce((a,x,i)=>a+x[1]*w[i],0)*100)};
+function streak(){const days=new Set(S.log.map(x=>x.d));let n=0,d=today();if(!days.has(d))d=addD(d,-1);while(days.has(d)){n++;d=addD(d,-1)}return n}
+function grid84(){const t=today(),dow=(pd(t).getDay()+6)%7,startD=addD(t,-(77+dow));const byDay={};S.log.forEach(x=>{byDay[x.d]=(byDay[x.d]||0)+(x.m||5)});let h="";for(let i=0;i<84;i++){const d=addD(startD,i);if(d>t){h+='<b style="visibility:hidden"></b>';continue}const m=byDay[d]||0;const l=m===0?"":m<30?"l1":m<75?"l2":"l3";h+=`<b class="${l}${d===t?" td":""}" title="${d}: ${m} min"></b>`}return h}
+
+/* ================= TIMER ================= */
+let T=null;// {end, total, el}
+function fmt(s){s=Math.max(0,Math.round(s));return pad(Math.floor(s/60))+":"+pad(s%60)}
+setInterval(()=>{document.querySelectorAll("[data-timer]").forEach(el=>{const end=+el.dataset.timer;if(!end)return;const left=(end-Date.now())/1000;el.textContent=fmt(left);el.classList.toggle("low",left<120);if(left<=0&&!el.dataset.rang){el.dataset.rang=1;el.textContent="Time's up";}})},500);
+
+/* ================= VIEWS ================= */
+const V=document.getElementById("view");
+let W={pid:null,mode:"cod",end:0,shown:{h:0,s:false},chat:[],filter:"all"};
+let MK=null;// mock state
+let SP={qi:0,end:0,text:"",t0:0,dictMs:0,fb:null};
+let CD={i:null,flip:false,cat:"All"};
+
+function vToday(){const t=today(),L=tasks(),m=meters(),rd=readiness(),day=dayDiff(S.start,t)+1,mins=todayLog().reduce((a,x)=>a+(x.m||0),0),doneN=L.filter(x=>x.done).length;
+return `<div class="wrap"><div class="hero"><div>
+<h1>Day ${day}: today's session</h1>
+<p class="mut">${doneN} of ${L.length} blocks done · about ${L.reduce((a,x)=>a+x.min,0)} minutes in total. Work top to bottom.</p>
+<div class="ready"><span class="big num">${rd}</span><span class="sm"><b>Readiness</b><br>across all five phases</span></div>
+${m.map(x=>`<div class="meter"><span>${x[0]}</span><span class="bar"><i style="width:${Math.round(x[1]*100)}%"></i></span><span class="num nw" style="text-align:right">${Math.round(x[1]*100)}%</span></div>`).join("")}
+</div><div class="pn"><h3 style="margin-bottom:10px">Last 12 weeks of practice</h3><div class="grid84">${grid84()}</div>
+<div class="legend">Less <b style="background:var(--bg)"></b><b style="background:var(--g1)"></b><b style="background:var(--g2)"></b><b style="background:var(--g3)"></b> More · today outlined in red</div>
+<div class="stats"><div class="stat"><strong class="num">${streak()}</strong><span class="sm mut">day streak</span></div><div class="stat"><strong class="num">${mins}</strong><span class="sm mut">minutes today</span></div><div class="stat"><strong class="num">${Object.keys(S.p).length}/${allP().length}</strong><span class="sm mut">problems tried</span></div><div class="stat"><strong class="num">${dueCards().length}</strong><span class="sm mut">cards due</span></div></div></div></div>
+<h2 style="margin-top:32px">Session plan</h2><div class="sess">${L.map((x,i)=>`<div class="task${x.done?" done":""}"><span class="chk">${x.done?"✓":i+1}</span><div><h3>${esc(x.t)}</h3><div class="sm mut">${esc(x.d)}</div></div>${x.manual?`<button data-act="phdone">${x.done?"Undo":"Mark done"}</button>`:`<button class="${x.done?"":"pri"}" data-act="go" data-go="${esc(x.go)}">${x.done?"Again":"Start"} · ${x.min} min</button>`}</div>`).join("")}</div>
+<details style="margin-top:18px"><summary>How the daily plan works</summary><p class="sm">Problems and flashcards follow spaced repetition: anything you miss comes back tomorrow, anything you solve cleanly comes back after 2, 4, 8, 16, 30 and then 60 days. New material is introduced easiest first. Readiness weights the Codility round most (30%), since it is the first hard filter, then live screening (25%), language (20%), the test project (20%) and client readiness (5%). Aim for 80+ in every meter before you apply, and keep a streak in the final two weeks.</p></details></div>`}
+
+function vPhases(){return `<div class="wrap"><h1>The five phases, and how to beat each</h1><p class="mut" style="max-width:70ch">Toptal describes its screening as measuring subject expertise, professionalism and communication, and says fewer than 3% of applicants are accepted. Tick each preparation item as you complete it; the ticks feed your readiness score.</p>
+${PHASES.map(ph=>`<section class="phase" id="phase${ph.n}"><span class="n">${ph.n}</span><div><h2>${esc(ph.t)}</h2><p style="max-width:75ch">${esc(ph.fmt)}</p><div class="cols3">
+<div><h4>What they evaluate</h4><ul>${ph.eval.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+<div><h4>Prepare (tick when done)</h4>${ph.prep.map((x,i)=>`<label class="ck"><input type="checkbox" data-ck="ph${ph.n}-${i}" ${S.ck["ph"+ph.n+"-"+i]?"checked":""}><span>${esc(x)}</span></label>`).join("")}</div>
+<div><h4>Why people fail</h4><ul>${ph.fail.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div></div></section>`).join("")}</div>`}
+
+function probList(){const cats=["all","cod","live",...new Set(allP().map(p=>p.c))];const f=W.filter;const list=allP().filter(p=>f==="all"||p.m===f||p.c===f);
+return `<select id="pfilter" aria-label="Filter problems" style="margin-bottom:10px">${cats.map(c=>`<option value="${esc(c)}" ${c===f?"selected":""}>${c==="all"?"All problems":c==="cod"?"Codility-style":c==="live"?"Live-round style":esc(c)}</option>`).join("")}</select>
+<div class="plist">${list.map(p=>{const st=S.p[p.id];const s=st?(st.due<=today()?"due today":"box "+st.b+" · next "+st.due):"new";return `<button class="pitem${W.pid===p.id?" on":""}" data-act="open" data-id="${esc(p.id)}"><span>${esc(p.t)}</span><span class="tag ${p.l}">${p.l==="E"?"Easy":p.l==="M"?"Medium":"Hard"}</span><small>${esc(p.c)} · ${p.m==="cod"?"Codility":"Live"} · ${s}</small></button>`}).join("")}</div>
+${SAMPLE?`<button data-act="gen" style="margin-top:10px;width:100%">Generate a new problem with Claude</button><div id="genout" class="sm mut"></div>`:""}`}
+
+function workspace(p,locked){const st=W.shown,dr=DR[p.id]||{code:"",tests:""};
+return `<div class="row" style="justify-content:space-between;margin-bottom:8px"><div><h2 style="margin:0">${esc(p.t)}</h2><span class="tag ${p.l}">${p.l==="E"?"Easy":p.l==="M"?"Medium":"Hard"}</span> <span class="tag">${esc(p.c)}</span> <span class="tag">${p.m==="cod"?"Codility style · target 30 min":"Live style · target 15 min"}</span></div>
+${locked?"":`<div class="row"><span class="timer num" data-timer="${W.end||""}">${fmt(W.end?(W.end-Date.now())/1000:(p.m==="cod"?30:15)*60)}</span><button class="pri" data-act="tstart">${W.end?"Restart":"Start timer"}</button></div>`}</div>
+<p style="white-space:pre-wrap">${esc(p.s)}</p><pre>${esc(p.x)}</pre>
+${TTS?`<button data-act="say" data-t="stmt" style="margin-bottom:10px">Read the problem aloud</button>`:""}
+${p.m==="live"&&SAMPLE&&!locked?`<details ${W.chat.length?"open":""}><summary>Ask the interviewer clarifying questions</summary><div class="chat" id="chat">${W.chat.map(m=>`<div class="msg ${m.role==="user"?"u":"a"}">${esc(m.content)}</div>`).join("")||'<div class="sm mut">Try: “Can the input be empty?” or “What should happen with ties?”</div>'}</div><div class="row"><input id="chatin" placeholder="Type your question" style="flex:1 1 220px"><button data-act="ask">Ask</button></div></details>`:""}
+<label for="code" class="sm"><b>Your solution</b> (Kotlin or your Codility language)</label><textarea id="code" class="code" spellcheck="false" placeholder="fun solution(A: IntArray): Int {&#10;    &#10;}">${esc(dr.code)}</textarea>
+<label for="tests" class="sm"><b>Your own test cases</b>: Codility shows only one or two, so list yours</label><textarea id="tests" style="min-height:80px" placeholder="[] -> ?&#10;[1] -> ?&#10;max size, all equal, negatives…">${esc(dr.tests)}</textarea>
+${locked?"":`<div class="row" style="margin:12px 0"><button data-act="hint" ${st.h>=p.h.length?"disabled":""}>Hint ${Math.min(st.h+1,p.h.length)} of ${p.h.length}</button><button data-act="edges">${st.e?"Hide":"Show"} edge cases</button><button data-act="sol">${st.s?"Hide":"Reveal"} reference solution</button>${SAMPLE?`<button class="sl" data-act="review">Claude: review my code</button>`:""}</div>
+${p.h.slice(0,st.h).map((h,i)=>`<p class="fb">Hint ${i+1}: ${esc(h)}</p>`).join("")}
+${st.e?`<div class="fb"><b>Edge cases to cover</b>\n${p.e.map(x=>"• "+esc(x)).join("\n")}</div>`:""}
+${st.s?`<h3 style="margin-top:14px">Reference solution</h3><pre>${esc(p.k)}</pre><p class="sm"><b>Complexity:</b> ${esc(p.cx)}</p>`:""}
+<div id="aiout"></div>
+<h3 style="margin-top:18px">How did it go?</h3><p class="sm mut">Be strict: “clean” means correct on all edge cases at the target complexity, in time, without hints.</p>
+<div class="row"><button data-act="grade" data-q="3">Clean solve</button><button data-act="grade" data-q="2">Solved with bugs or hints</button><button data-act="grade" data-q="1">Partial</button><button data-act="grade" data-q="0">Couldn't solve</button></div>`}`}
+
+function vCoding(){const p=W.pid&&findP(W.pid);return `<div class="wrap"><h1>Coding drills</h1><p class="mut" style="max-width:72ch">${P.filter(p=>p.m==="cod").length} Codility-style tasks (like Codility's Lessons) and ${P.filter(p=>p.m==="live").length} live-round problems, including Android tasks. Kotlin reference solutions. Your code and tests are kept as you type.</p>
+<div class="side"><div>${probList()}</div><div id="ws">${p?workspace(p,false):'<div class="pn"><h3>Pick a problem</h3><p>Or start today\'s drill from the Today tab. The rhythm to build: read → ask/clarify → write your tests → plan the complexity → code → trace the tests → only then reveal.</p></div>'}</div></div></div>`}
+
+function vMock(){if(MK&&MK.phase==="run"){const p=findP(MK.ids[MK.i]);W.pid=p.id;return `<div class="wrap"><div class="row" style="justify-content:space-between"><h1 style="margin:0">${MK.type==="cod"?"Codility mock":"Live mock"}: task ${MK.i+1} of ${MK.ids.length}</h1><div class="row"><span class="timer num" data-timer="${MK.type==="cod"?MK.end:MK.ends[MK.i]}">${fmt(((MK.type==="cod"?MK.end:MK.ends[MK.i])-Date.now())/1000)}</span><button data-act="mprev" ${MK.i===0?"disabled":""}>Previous</button><button data-act="mnext">${MK.i<MK.ids.length-1?"Next task":"Finish"}</button></div></div>
+<p class="sm mut">${MK.type==="cod"?"No hints, no solutions: like the real test. Budget about 20 / 30 / 40 minutes. Get two fully correct before polishing.":"Talk through every step out loud. Clarify first; the interviewer answers in the panel. 15 minutes per problem."}</p>
+<div style="margin-top:14px">${workspace(p,true)}${MK.type==="live"&&SAMPLE?`<details open><summary>Interviewer</summary><div class="chat" id="chat">${W.chat.map(m=>`<div class="msg ${m.role==="user"?"u":"a"}">${esc(m.content)}</div>`).join("")||'<div class="sm mut">Start by asking a clarifying question.</div>'}</div><div class="row"><input id="chatin" placeholder="Ask or explain your approach" style="flex:1 1 220px"><button data-act="ask">Send</button></div></details>`:""}</div></div>`}
+if(MK&&MK.phase==="grade"){return `<div class="wrap"><h1>Score your mock</h1><p class="mut">Compare against the reference, then give each task a score as Codility would: 100 only if it's correct on every edge case at the right complexity.</p>${MK.ids.map((id,i)=>{const p=findP(id),dr=DR[id]||{};return `<details open><summary>${i+1}. ${esc(p.t)}</summary><div class="two"><div><h3>Yours</h3><pre>${esc(dr.code||"(empty)")}</pre></div><div><h3>Reference</h3><pre>${esc(p.k)}</pre><p class="sm">${esc(p.cx)}</p></div></div><label class="sm" for="ms${i}">Score 0–100</label><input id="ms${i}" type="number" min="0" max="100" value="${MK.sc[i]??""}" style="max-width:10em"></details>`}).join("")}<div class="row" style="margin-top:14px"><button class="pri" data-act="msave">Save results</button><button data-act="mquit">Discard</button></div></div>`}
+const hist=S.log.filter(x=>x.k==="mock").slice(-8).reverse();
+return `<div class="wrap"><h1>Mock exams</h1><div class="two"><div class="pn"><h2>Codility round</h2><p>Three tasks (easy, medium, harder) on one 90-minute clock. Hints and solutions are locked until you finish, as in the real test.</p><button class="pri" data-act="mstart" data-t="cod">Start the 90-minute mock</button></div>
+<div class="pn"><h2>Live screening</h2><p>Two live-style problems, 15 minutes each. ${SAMPLE?"Claude plays the screener: it answers clarifying questions briefly, keeps some details vague, and nudges you if you go quiet.":"Talk out loud the whole time, as if someone were watching."}</p><button class="pri" data-act="mstart" data-t="live">Start the 2 × 15-minute mock</button></div></div>
+<h2 style="margin-top:28px">Past mocks</h2>${hist.length?`<div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Type</th><th>Score</th><th>Minutes</th></tr></thead><tbody>${hist.map(h=>`<tr><td data-l="Date" class="nw">${h.d}</td><td data-l="Type">${h.id==="cod"?"Codility":"Live"}</td><td data-l="Score" class="num">${Math.round(h.r*100)}%</td><td data-l="Minutes" class="num">${h.m}</td></tr>`).join("")}</tbody></table></div>`:'<p class="mut">No mocks yet. Run your first one this week to get a baseline.</p>'}</div>`}
+
+function countFill(txt){const t=" "+txt.toLowerCase().replace(/[^a-z' ]/g," ").replace(/\s+/g," ")+" ";let n=0;const hits={};FILLERS.forEach(f=>{const m=t.split(" "+f+" ").length-1;if(m){n+=m;hits[f]=m}});return{n,hits}}
+function vSpeak(){const q=QS[SP.qi],words=(SP.text.trim().match(/\S+/g)||[]).length,fl=countFill(SP.text),secs=SP.dictMs?SP.dictMs/1000:(SP.t0?(Date.now()-SP.t0)/1000:0),wpm=secs>5?Math.round(words/(secs/60)):0;
+return `<div class="wrap"><h1>Communication practice</h1><p class="mut" style="max-width:72ch">Phase 1 is decided here, and phases 3 and 4 depend on it. Answer out loud with the timer running. ${DICT?"Use the mic to transcribe yourself, so you can see your pace and filler words.":"Type a rough transcript after speaking, or record yourself on your phone."}</p>
+<div class="side"><div><label for="qsel" class="sm"><b>Question bank</b> (${QS.length})</label><select id="qsel">${QS.map((x,i)=>`<option value="${i}" ${i===SP.qi?"selected":""}>${esc(x[1])}: ${esc(x[2])}</option>`).join("")}</select>
+<button data-act="qrand" style="width:100%;margin-top:8px">Random question</button>
+<h3 style="margin-top:20px">Your intro pitch</h3><p class="sm mut">Draft your 60-second answer to “Tell me about yourself.” Kept between visits.</p><textarea id="pitch" style="min-height:200px" placeholder="I'm a senior Android engineer with 10+ years in Kotlin… At MegaPlug I own the end-to-end architecture… I'm looking for…">${esc(S.pitch)}</textarea></div>
+<div><div class="pn"><div class="row" style="justify-content:space-between"><span class="tag">${esc(q[1])}</span><span class="timer num" data-timer="${SP.end||""}">${fmt(SP.end?(SP.end-Date.now())/1000:120)}</span></div><p class="q" style="font:600 clamp(22px,3vw,28px)/1.25 'Source Serif 4',serif;margin:12px 0">${esc(q[2])}</p>
+<details><summary>What the screener listens for</summary><p>${esc(q[3])}</p></details>
+<div class="row" style="margin-top:10px"><button class="pri" data-act="sstart">Start 2-minute answer</button>${TTS?`<button data-act="say" data-t="q">Hear the question</button>`:""}${DICT?`<button data-act="mic" id="micbtn">Dictate my answer</button>`:""}</div></div>
+<label for="ans" class="sm" style="display:block;margin-top:14px"><b>Transcript</b> <span id="partial" class="mut"></span></label><textarea id="ans" style="min-height:160px">${esc(SP.text)}</textarea>
+<div class="stats"><div class="stat"><strong class="num" id="swords">${words}</strong><span class="sm mut">words</span></div><div class="stat"><strong class="num" id="swpm">${wpm||"–"}</strong><span class="sm mut">words/min (aim 120–150)</span></div><div class="stat"><strong class="num" id="sfill">${fl.n}</strong><span class="sm mut">filler words</span></div></div>
+<div class="row" style="margin-top:14px">${SAMPLE?`<button class="sl" data-act="sfb">Get feedback from Claude</button>`:""}<span class="sm">Rate yourself:</span>${[4,6,8,10].map(n=>`<button data-act="srate" data-n="${n}">${n}/10</button>`).join("")}</div>
+<div id="sfbout">${SP.fb?SP.fb:""}</div></div></div>
+<h2 style="margin-top:32px">Phrasebook for technical interviews</h2><p class="mut">Use these to keep talking while you think. Reaching for them should become automatic.</p>
+<div class="phr">${PHRASES.map(g=>`<div class="pn"><h3>${esc(g[0])}</h3><ul style="margin:0;padding-left:18px">${g[1].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}</div>
+<h2 style="margin-top:32px">STAR in one breath</h2><div class="cols3"><div><h4>Situation (10%)</h4><p class="sm">One sentence of context: product, team size, scale.</p></div><div><h4>Task (10%)</h4><p class="sm">What you were responsible for, and why it was hard.</p></div><div><h4>Action (60%)</h4><p class="sm">What <i>you</i> did: decisions, trade-offs, how you brought people along.</p></div><div><h4>Result (20%)</h4><p class="sm">A number: crash-free rate, latency, revenue, delivery time. Then one line on what you learned.</p></div></div></div>`}
+
+function vCards(){const cats=["All",...new Set(CARDS.map(c=>c[0]))];const pool=CARDS.map((c,i)=>i).filter(i=>CD.cat==="All"||CARDS[i][0]===CD.cat);const t=today();const due=pool.filter(i=>S.c[i]&&S.c[i].due<=t),nw=pool.filter(i=>!S.c[i]);
+if(CD.i===null||!pool.includes(CD.i)){CD.i=due[0]??nw[0]??null;CD.flip=false}
+const c=CD.i!==null?CARDS[CD.i]:null;
+return `<div class="wrap"><h1>Flashcards</h1><div class="row" style="margin-bottom:18px"><label for="ccat" class="sm"><b>Deck</b></label><select id="ccat" style="max-width:16em">${cats.map(x=>`<option ${x===CD.cat?"selected":""}>${esc(x)}</option>`).join("")}</select><span class="sm mut">${due.length} due · ${nw.length} new · ${pool.length} in deck</span></div>
+${c?`<div class="card"><span class="tag" style="align-self:flex-start">${esc(c[0])}</span><p class="q" style="margin:14px 0">${esc(c[1])}</p>${CD.flip?`<p style="font-size:18px;border-top:1px solid var(--ln);padding-top:14px">${esc(c[2])}</p>`:""}</div>
+<div class="row" style="justify-content:center;margin-top:22px">${CD.flip?[["Again",0],["Hard",1],["Good",2],["Easy",3]].map(x=>`<button data-act="cgrade" data-q="${x[1]}" class="${x[1]===2?"pri":""}">${x[0]}</button>`).join(""):`<button class="pri" data-act="cflip">Show answer (space)</button>`}</div>`:`<div class="card"><p class="q">All caught up in this deck.</p><p>New cards unlock as you go; come back tomorrow for reviews, or switch decks.</p></div>`}
+<details style="margin-top:28px"><summary>Browse all ${CARDS.length} cards</summary><div class="scroll"><table class="stack"><thead><tr><th>Deck</th><th>Question</th><th>Answer</th><th>Next review</th></tr></thead><tbody>${CARDS.map((c,i)=>`<tr><td data-l="Deck">${esc(c[0])}</td><td data-l="Q">${esc(c[1])}</td><td data-l="A">${esc(c[2])}</td><td data-l="Next" class="nw">${S.c[i]?S.c[i].due:"new"}</td></tr>`).join("")}</tbody></table></div></details></div>`}
+
+function vProject(){return `<div class="wrap"><h1>Test project playbook</h1><p class="mut" style="max-width:72ch">Toptal says the project takes 1–3 weeks and checks competence, thoroughness, professionalism and integrity; candidates report 20–30 hours of real work, then a review call. This checklist is tuned for an Android brief. Tick items as you practise them on a sample build, or during the real project.</p>
+<div class="cols3">${PROJ.map((g,gi)=>`<div class="pn"><h3>${esc(g[0])}</h3>${g[1].map((x,i)=>`<label class="ck"><input type="checkbox" data-ck="pj${gi}-${i}" ${S.ck["pj"+gi+"-"+i]?"checked":""}><span>${esc(x)}</span></label>`).join("")}</div>`).join("")}</div>
+<h2 style="margin-top:32px">A 2-week plan</h2><div class="scroll"><table class="stack"><thead><tr><th>Days</th><th>Focus</th><th>Send the client</th></tr></thead><tbody>
+<tr><td data-l="Days" class="nw">Day 1</td><td data-l="Focus">Read the spec, list requirements, sketch the architecture, set up the repo and CI</td><td data-l="Send">Questions + milestone plan</td></tr>
+<tr><td data-l="Days" class="nw">Days 2–4</td><td data-l="Focus">Data layer, domain, the first screen working end to end</td><td data-l="Send">Progress note + screenshot</td></tr>
+<tr><td data-l="Days" class="nw">Days 5–8</td><td data-l="Focus">Remaining features, error, loading and offline states</td><td data-l="Send">Progress note, any scope questions</td></tr>
+<tr><td data-l="Days" class="nw">Days 9–11</td><td data-l="Focus">Tests, accessibility, polish, edge cases</td><td data-l="Send">Short update</td></tr>
+<tr><td data-l="Days" class="nw">Days 12–13</td><td data-l="Focus">README, recording, self-review against the spec</td><td data-l="Send">Delivery with summary and known limits</td></tr>
+<tr><td data-l="Days" class="nw">Day 14</td><td data-l="Focus">Buffer: never deliver on the last possible hour</td><td data-l="Send">–</td></tr></tbody></table></div>
+<h2 style="margin-top:32px">Review-call rehearsal</h2><p class="mut">Answer each out loud in under two minutes, then tick it.</p>${REVIEWQ.map((q,i)=>`<label class="ck"><input type="checkbox" data-ck="rq${i}" ${S.ck["rq"+i]?"checked":""}><span>${esc(q)}</span></label>`).join("")}
+<h2 style="margin-top:32px">README template</h2><div class="row" style="margin-bottom:8px"><button data-act="copyreadme">Copy template</button><span id="cpmsg" class="sm mut"></span></div><pre>${esc(README)}</pre></div>`}
+
+function vProgress(){const byCat={};allP().forEach(p=>{(byCat[p.c]=byCat[p.c]||[]).push(p.id)});const cats=Object.entries(byCat).map(([c,ids])=>[c,mastery(ids,S.p),ids.length]).sort((a,b)=>a[1]-b[1]);const last=S.log.slice(-40).reverse();const tot=S.log.reduce((a,x)=>a+(x.m||0),0);
+const names={code:"Codility drill",live:"Live drill",card:"Flashcard",speak:"Speaking",mock:"Mock exam"};
+return `<div class="wrap"><h1>Progress</h1><div class="stats" style="margin-bottom:24px"><div class="stat"><strong class="num">${readiness()}</strong><span class="sm mut">readiness</span></div><div class="stat"><strong class="num">${Math.round(tot/60*10)/10}</strong><span class="sm mut">hours practised</span></div><div class="stat"><strong class="num">${streak()}</strong><span class="sm mut">day streak</span></div><div class="stat"><strong class="num">${S.sp.length}</strong><span class="sm mut">answers spoken</span></div><div class="stat"><strong class="num">${Object.values(S.p).filter(x=>x.b>=3).length}</strong><span class="sm mut">problems mastered</span></div></div>
+<div class="two"><div><h2>Weakest topics first</h2>${cats.map(c=>`<div class="meter"><span>${esc(c[0])} <span class="mut">(${c[2]})</span></span><span class="bar"><i style="width:${Math.round(c[1]*100)}%"></i></span><span class="num" style="text-align:right">${Math.round(c[1]*100)}%</span></div>`).join("")}</div>
+<div><h2>Recent activity</h2>${last.length?`<div class="scroll" style="max-height:420px;overflow:auto"><table class="stack"><thead><tr><th>Date</th><th>Activity</th><th>Result</th></tr></thead><tbody>${last.map(x=>`<tr><td data-l="Date" class="nw">${x.d}</td><td data-l="Activity">${names[x.k]||x.k}${x.k==="code"||x.k==="live"?": "+esc((findP(x.id)||{}).t||x.id):""}</td><td data-l="Result" class="num">${Math.round(x.r*100)}%</td></tr>`).join("")}</tbody></table></div>`:'<p class="mut">Nothing logged yet. Start with today\'s session.</p>'}</div></div>
+<h2 style="margin-top:32px">Backup</h2><p class="sm mut">${REF?"Your progress syncs to your Claude account and is also kept in this browser.":"Progress is kept in this browser. Copy a backup to move it to another device."}</p><div class="row"><button data-act="exp">Copy backup</button><button data-act="imp">Restore from backup</button><button data-act="reset">Reset all progress</button><span id="bkmsg" class="sm mut"></span></div><textarea id="bk" class="code hide" style="min-height:120px;margin-top:10px" placeholder="Paste a backup here, then press Restore again"></textarea></div>`}
+
+const VIEWS={today:vToday,phases:vPhases,coding:vCoding,mock:vMock,speak:vSpeak,cards:vCards,project:vProject,progress:vProgress};
+let cur="today";
+function render(){const h=(location.hash||"#today").slice(1);cur=VIEWS[h]?h:(h.startsWith("phase")?"phases":"today");V.innerHTML=VIEWS[cur]();document.querySelectorAll("#nav a").forEach(a=>{if(a.getAttribute("href")==="#"+cur)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});const ch=document.getElementById("chat");if(ch)ch.scrollTop=ch.scrollHeight}
+window.addEventListener("hashchange",()=>{render();window.scrollTo(0,0)});
+
+/* ================= AI ================= */
+async function ask(prompt,json){if(!SAMPLE)throw{message:"unavailable"};if(json&&SAMPLE.json){try{return await SAMPLE.json(prompt,{modelTier:"default"})}catch(e){if(e&&e.code==="not_granted")throw e}}const r=await SAMPLE(prompt,{modelTier:"default"});if(!json)return r.text;const m=r.text.match(/\{[\s\S]*\}/);return JSON.parse(m?m[0]:r.text)}
+function aiErr(e){return e&&e.code==="rate_limited"?"Claude is busy, so try again in a minute.":e&&e.code==="not_granted"?"Claude access was declined for this page.":"Couldn't get a response this time."}
+
+/* ================= EVENTS ================= */
+function openProblem(id,mode){W={pid:id,mode,end:0,shown:{h:0,s:false,e:false},chat:[],filter:W.filter};location.hash==="#coding"?render():location.hash="#coding";window.scrollTo(0,0)}
+function curP(){return findP(W.pid)}
+document.addEventListener("input",e=>{const id=e.target.id;
+if(id==="code"||id==="tests"){const p=W.pid;if(!p)return;DR[p]=DR[p]||{};DR[p][id]=e.target.value;saveDr()}
+if(id==="pitch"){S.pitch=e.target.value;clearTimeout(window._pt);window._pt=setTimeout(save,800)}
+if(id==="ans"){SP.text=e.target.value;updSpeakStats()}});
+document.addEventListener("change",e=>{const t=e.target;
+if(t.dataset.ck){S.ck[t.dataset.ck]=t.checked;save()}
+if(t.id==="pfilter"){W.filter=t.value;render()}
+if(t.id==="qsel"){SP={qi:+t.value,end:0,text:"",t0:0,dictMs:0,fb:null};render()}
+if(t.id==="ccat"){CD.cat=t.value;CD.i=null;render()}});
+document.addEventListener("keydown",e=>{
+if(e.target.id==="code"&&e.key==="Tab"){e.preventDefault();const a=e.target,s=a.selectionStart;a.setRangeText("    ",s,a.selectionEnd,"end");a.dispatchEvent(new Event("input",{bubbles:true}))}
+if(e.target.id==="chatin"&&e.key==="Enter"){e.preventDefault();doAsk()}
+if(cur==="cards"&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){if(e.key===" "&&!CD.flip&&CD.i!==null){e.preventDefault();CD.flip=true;render()}else if(CD.flip&&"1234".includes(e.key)){gradeCard(+e.key-1)}}});
+function updSpeakStats(){const words=(SP.text.trim().match(/\S+/g)||[]).length,fl=countFill(SP.text),secs=SP.dictMs?SP.dictMs/1000:(SP.t0?(Date.now()-SP.t0)/1000:0);const g=id=>document.getElementById(id);if(g("swords"))g("swords").textContent=words;if(g("swpm"))g("swpm").textContent=secs>5?Math.round(words/(secs/60)):"–";if(g("sfill"))g("sfill").textContent=fl.n}
+function gradeCard(q){S.c[CD.i]=gradeItem(S.c[CD.i],q);logIt("card",CD.i,q/3,1);save();CD.i=null;CD.flip=false;render()}
+async function doAsk(){const inp=document.getElementById("chatin");if(!inp||!inp.value.trim())return;const p=curP();W.chat.push({role:"user",content:inp.value.trim()});render();
+const sys=`You are a senior engineer running a Toptal live coding screening. The candidate sees this problem: "${p.s}". Examples: ${p.x}. Hidden details you know: edge cases ${p.e.join("; ")}. Rules: answer clarifying questions in one or two short sentences like a real interviewer; be slightly vague unless they ask precisely; never write code or reveal the algorithm; if they describe an approach, ask about complexity or an edge case they missed; if they explain well, say so briefly. Stay in character.`;
+const msgs=[{role:"user",content:sys+"\n\nCandidate: "+W.chat[0].content}];for(let i=1;i<W.chat.length;i++)msgs.push({role:W.chat[i].role,content:(W.chat[i].role==="user"?"Candidate: ":"")+W.chat[i].content});
+try{const r=await SAMPLE(msgs,{modelTier:"quick",cache:false});W.chat.push({role:"assistant",content:r.text.trim()})}catch(e){W.chat.push({role:"assistant",content:aiErr(e)})}render();const ci=document.getElementById("chatin");if(ci)ci.focus()}
+
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
+if(a==="go"){const g=b.dataset.go;if(g.startsWith("#")){location.hash=g;return}const[k,v]=g.split(":");if(k==="code"||k==="live")openProblem(v,k);if(k==="speak"){SP={qi:+v,end:0,text:"",t0:0,dictMs:0,fb:null};location.hash="#speak"}return}
+if(a==="phdone"){const k="ph:"+today();S.ck[k]=!S.ck[k];if(S.ck[k])logIt("phrase","ph",1,5);save();render();return}
+if(a==="open"){openProblem(b.dataset.id);return}
+if(a==="tstart"){const p=curP();W.end=Date.now()+(p.m==="cod"?30:15)*60000;W.t0=Date.now();render();return}
+if(a==="hint"){W.shown.h++;render();return}
+if(a==="edges"){W.shown.e=!W.shown.e;render();return}
+if(a==="sol"){W.shown.s=!W.shown.s;render();return}
+if(a==="grade"){const p=curP(),q=+b.dataset.q;let qq=q;if(q===3&&(W.shown.s||W.shown.h))qq=2;S.p[p.id]=gradeItem(S.p[p.id],qq);const mins=W.t0?Math.min(90,(Date.now()-W.t0)/60000):(p.m==="cod"?30:15);logIt(p.m==="cod"?"code":"live",p.id,qq/3,mins);save();
+const nx=S.p[p.id].due;W.end=0;V.querySelector("#ws").insertAdjacentHTML("afterbegin",`<p class="fb" role="status">Saved. ${esc(p.t)} comes back on ${nx}.${q===3&&qq===2?" (Counted as “with help” because you opened a hint or the solution.)":""} <a href="#today">Back to today's plan</a></p>`);window.scrollTo(0,0);return}
+if(a==="review"){const p=curP(),dr=DR[p.id]||{};const out=document.getElementById("aiout");if(!(dr.code||"").trim()){out.innerHTML='<p class="fb">Write some code first.</p>';return}out.innerHTML='<p class="fb">Claude is reviewing…</p>';
+try{const r=await ask(`You are grading a Codility-style solution like Codility's hidden tests would. Problem: ${p.s}\nExamples: ${p.x}\nCandidate code:\n${dr.code}\nCandidate's own tests:\n${dr.tests||"(none)"}\nReturn JSON only: {"estimated_score":0-100,"correct":true|false,"complexity":"time and space of the candidate's code","bugs":["..."],"missed_edge_cases":["..."],"performance_risk":"...","one_improvement":"..."}. Be strict and concrete; do not rewrite the full solution.`,true);
+out.innerHTML=`<div class="fb"><b>Estimated score: ${esc(r.estimated_score)}/100</b> · ${r.correct?"looks correct":"not correct yet"}\nComplexity: ${esc(r.complexity)}\n${(r.bugs||[]).length?"Bugs:\n"+r.bugs.map(x=>"• "+esc(x)).join("\n")+"\n":""}${(r.missed_edge_cases||[]).length?"Missed edge cases:\n"+r.missed_edge_cases.map(x=>"• "+esc(x)).join("\n")+"\n":""}Performance: ${esc(r.performance_risk)}\nNext: ${esc(r.one_improvement)}</div>`}catch(err){out.innerHTML=`<p class="fb">${aiErr(err)}</p>`}return}
+if(a==="ask"){doAsk();return}
+if(a==="say"&&TTS){const p=curP();const txt=b.dataset.t==="q"?QS[SP.qi][2]:p.s+" Example: "+p.x;TTS.speak(txt.slice(0,1900)).catch(()=>{});return}
+if(a==="gen"){const o=document.getElementById("genout");o.textContent="Writing a new problem…";const lvl=["E","M","H"][Math.floor(Math.random()*3)];
+try{const r=await ask(`Write one original Codility-style algorithm task for a Kotlin developer preparing for Toptal's timed test, difficulty ${lvl==="E"?"easy":lvl==="M"?"medium":"hard"}, topic chosen from prefix sums, stacks, sorting, greedy, sliding window, binary search, DP, counting. Return JSON only: {"t":"short title","c":"topic","s":"full statement with input bounds","x":"2-3 examples as 'input → output' lines","e":["edge cases"],"h":["2 hints"],"k":"correct Kotlin reference solution named solution","cx":"time and space"}.`,true);
+if(!r.t||!r.k)throw{};const np={id:"g"+Date.now(),t:String(r.t),c:String(r.c||"Generated"),l:lvl,m:"cod",s:String(r.s),x:String(r.x||""),e:(r.e||[]).map(String),h:(r.h||[]).map(String),k:String(r.k),cx:String(r.cx||"")};S.custom.push(np);if(S.custom.length>60)S.custom.shift();save();openProblem(np.id,"cod")}catch(err){o.textContent=aiErr(err)}return}
+if(a==="mstart"){const t=b.dataset.t;let ids;if(t==="cod"){const pool=allP().filter(p=>p.m==="cod");const by=l=>pool.filter(p=>p.l===l).sort(()=>Math.random()-.5);const e=by("E"),m=by("M"),h=by("H");ids=[e[0].id,m[0].id,(h[0]||m[1]).id]}else{const pool=allP().filter(p=>p.m==="live").sort(()=>Math.random()-.5);ids=[pool[0].id,pool[1].id]}
+ids.forEach(id=>{DR[id]={code:"",tests:""}});saveDr();MK={type:t,ids,i:0,phase:"run",start:Date.now(),end:Date.now()+90*60000,ends:[Date.now()+15*60000,0],sc:[]};W={pid:ids[0],mode:t,end:0,shown:{h:0,s:false,e:false},chat:[],filter:W.filter};render();window.scrollTo(0,0);return}
+if(a==="mnext"||a==="mprev"){if(a==="mnext"&&MK.i===MK.ids.length-1){MK.phase="grade";render();return}MK.i+=a==="mnext"?1:-1;if(MK.type==="live"&&!MK.ends[MK.i])MK.ends[MK.i]=Date.now()+15*60000;W.chat=[];render();window.scrollTo(0,0);return}
+if(a==="msave"){const sc=MK.ids.map((id,i)=>Math.max(0,Math.min(100,+(document.getElementById("ms"+i).value||0))));MK.ids.forEach((id,i)=>{S.p[id]=gradeItem(S.p[id],sc[i]>=100?3:sc[i]>=70?2:sc[i]>=30?1:0)});logIt("mock",MK.type,sc.reduce((x,y)=>x+y,0)/sc.length/100,(Date.now()-MK.start)/60000);save();MK=null;render();return}
+if(a==="mquit"){MK=null;render();return}
+if(a==="qrand"){SP={qi:Math.floor(Math.random()*QS.length),end:0,text:"",t0:0,dictMs:0,fb:null};render();return}
+if(a==="sstart"){SP.end=Date.now()+120000;SP.t0=Date.now();SP.dictMs=0;render();return}
+if(a==="mic"&&DICT){const btn=b;if(btn.dataset.on){DICT.stop().catch(()=>{});return}if(!SP.t0)SP.t0=Date.now();window._dStart=Date.now();DICT.start().catch(err=>{btn.textContent=err&&err.code==="not_granted"?"Mic declined":"Dictate my answer"});return}
+if(a==="srate"||a==="sfb"){const q=QS[SP.qi];if(a==="srate"){S.sp.push({d:today(),q:q[0]+q[2],s:+b.dataset.n});logIt("speak",SP.qi,+b.dataset.n/10,3);save();document.getElementById("sfbout").insertAdjacentHTML("afterbegin",'<p class="fb" role="status">Saved. Try the next question, or record this one again.</p>');return}
+const out=document.getElementById("sfbout");if(!SP.text.trim()){out.innerHTML='<p class="fb">Speak or type your answer first.</p>';return}out.innerHTML='<p class="fb">Claude is listening back…</p>';const fl=countFill(SP.text);
+try{const r=await ask(`You are a Toptal English and communication screener evaluating a senior Android engineer from Cairo. Interview question: "${q[2]}". What a strong answer contains: ${q[3]}. Transcript of the candidate's spoken answer (may contain speech-to-text errors; ignore those): """${SP.text}""". Filler words detected: ${fl.n}. Return JSON only: {"score":1-10,"verdict":"one sentence: would this pass the screening?","clarity":"...","structure":"STAR or logical order: what's missing","grammar_fixes":["original → better"],"stronger_version":"a tighter 60-120 word version in the candidate's voice, keeping only facts they stated","one_drill":"one concrete exercise for tomorrow"}.`,true);
+SP.fb=`<div class="fb"><b>${esc(r.score)}/10: ${esc(r.verdict)}</b>\n\nClarity: ${esc(r.clarity)}\nStructure: ${esc(r.structure)}\n${(r.grammar_fixes||[]).length?"Language:\n"+r.grammar_fixes.map(x=>"• "+esc(x)).join("\n")+"\n":""}\nStronger version:\n${esc(r.stronger_version)}\n\nDrill: ${esc(r.one_drill)}</div>`;out.innerHTML=SP.fb;const sc=Math.max(1,Math.min(10,+r.score||5));S.sp.push({d:today(),q:q[0]+q[2],s:sc});logIt("speak",SP.qi,sc/10,4);save()}catch(err){out.innerHTML=`<p class="fb">${aiErr(err)}</p>`}return}
+if(a==="cflip"){CD.flip=true;render();return}
+if(a==="cgrade"){gradeCard(+b.dataset.q);return}
+if(a==="copyreadme"){try{await navigator.clipboard.writeText(README);document.getElementById("cpmsg").textContent="Copied"}catch(err){document.getElementById("cpmsg").textContent="Select the text below and copy it"}return}
+if(a==="exp"){const txt=JSON.stringify(S);try{await navigator.clipboard.writeText(txt);document.getElementById("bkmsg").textContent="Backup copied ("+Math.round(txt.length/1024)+" KB). Paste it somewhere safe."}catch(err){const t=document.getElementById("bk");t.classList.remove("hide");t.value=txt;t.select();document.getElementById("bkmsg").textContent="Copy the text below"}return}
+if(a==="imp"){const t=document.getElementById("bk");if(t.classList.contains("hide")||!t.value.trim()){t.classList.remove("hide");t.value="";t.focus();document.getElementById("bkmsg").textContent="Paste your backup, then press Restore again";return}try{const r=JSON.parse(t.value);if(r.v!==1)throw 0;S=Object.assign(fresh(),r);save();render()}catch(err){document.getElementById("bkmsg").textContent="That doesn't look like a backup from this page"}return}
+if(a==="reset"){if(b.dataset.sure){S=fresh();DR={};saveDr();save();render()}else{b.dataset.sure=1;b.textContent="Press again to erase everything";b.classList.add("pri")}return}
+});
+
+/* ================= BOOT ================= */
+render();
+const cu=n=>(window.claude&&window.claude.use)?window.claude.use(n).catch(()=>null):Promise.resolve(null);
+cu("sample").then(x=>{SAMPLE=x;if(x&&(cur==="coding"||cur==="mock"||cur==="speak"))render()});
+cu("tts").then(x=>{TTS=x;if(x&&(cur==="coding"||cur==="speak"))render()});
+cu("dictation").then(x=>{DICT=x;if(!x)return;x.onPartial(({text})=>{const p=document.getElementById("partial");if(p)p.textContent=text});
+x.onFinal(({text})=>{SP.text=(SP.text?SP.text.trimEnd()+" ":"")+text;const a=document.getElementById("ans");if(a)a.value=SP.text;const p=document.getElementById("partial");if(p)p.textContent="";updSpeakStats()});
+x.onState(({state})=>{const btn=document.getElementById("micbtn");if(state==="listening"){if(btn){btn.dataset.on=1;btn.textContent="Stop dictation";btn.classList.add("pri")}}else{if(window._dStart){SP.dictMs+=Date.now()-window._dStart;window._dStart=0;updSpeakStats()}if(btn){delete btn.dataset.on;btn.textContent="Dictate my answer";btn.classList.remove("pri")}}});if(cur==="speak")render()});
+(async()=>{const db=await cu("db"),u=await cu("user");if(!db||!u)return;let id=null;try{id=await u.id()}catch(e){}if(!id)return;DB=db;try{REF=db.collection("data/users/"+id).doc("state");const tm=setTimeout(()=>{syncEl.textContent="Saved in this browser"},10000);const snap=await REF.get();clearTimeout(tm);
+if(snap.exists){const r=snap.data();if(r&&r.v===1&&(r.upd||0)>(S.upd||0)){S=Object.assign(fresh(),JSON.parse(JSON.stringify(r)));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}else if((S.upd||0)>(r.upd||0))push()}else if(S.upd)push();syncEl.textContent="Synced to your account"}catch(e){REF=null}})();
+}
+</script>
+</body>
+</html>
