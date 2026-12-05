@@ -92,6 +92,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;p
 details{border-top:1px solid var(--ln);padding:10px 0}summary{cursor:pointer;font-weight:600;min-height:32px}
 mark{background:color-mix(in srgb,var(--red) 18%,var(--bg));color:var(--ink);padding:0 3px;border-radius:3px}
 .ma{border-left-color:var(--ok);font-size:17px;line-height:1.65}
+.vp{margin-top:12px;padding-top:12px;border-top:1px solid var(--ln)}
 .fb{border-left:4px solid var(--sl);padding:12px 16px;background:var(--cd);border-radius:0 6px 6px 0;white-space:pre-wrap}
 .phr{display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:14px}
 @media(max-width:820px){.two,.side{grid-template-columns:minmax(0,1fr)}.plist{max-height:300px}}
@@ -669,9 +670,10 @@ const pd=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
 const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ds(d)};
 const dayDiff=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const fresh=()=>({v:1,upd:0,start:today(),log:[],p:{},c:{},ck:{},sess:{},sp:[],pitch:"",custom:[]});
+const fresh=()=>({v:1,upd:0,start:today(),log:[],p:{},c:{},ck:{},sess:{},sp:[],pitch:"",custom:[],tts:{engine:"browser",voice:"",rate:0.95,kv:"af_heart"}});
 let S=fresh();
 try{const r=JSON.parse(localStorage.getItem(KEY)||"null");if(r&&r.v===1)S=Object.assign(fresh(),r)}catch(e){}
+if(!S.tts)S.tts={engine:"browser",voice:"",rate:0.95,kv:"af_heart"};
 let DR={};try{DR=JSON.parse(localStorage.getItem(DKEY)||"{}")||{}}catch(e){}
 let DB=null,REF=null,TTS=null,DICT=null,SAMPLE=null,writing=false,pendingW=false,wTimer=0;
 const syncEl=document.getElementById("sync");
@@ -750,7 +752,7 @@ function workspace(p,locked){const st=W.shown,dr=DR[p.id]||{code:"",tests:""};
 return `<div class="row" style="justify-content:space-between;margin-bottom:8px"><div><h2 style="margin:0">${esc(p.t)}</h2><span class="tag ${p.l}">${p.l==="E"?"Easy":p.l==="M"?"Medium":"Hard"}</span> <span class="tag">${esc(p.c)}</span> <span class="tag">${p.m==="cod"?"Codility style · target 30 min":"Live style · target 15 min"}</span></div>
 ${locked?"":`<div class="row"><span class="timer num" data-timer="${W.end||""}">${fmt(W.end?(W.end-Date.now())/1000:(p.m==="cod"?30:15)*60)}</span><button class="pri" data-act="tstart">${W.end?"Restart":"Start timer"}</button></div>`}</div>
 <p style="white-space:pre-wrap">${esc(p.s)}</p><pre>${esc(p.x)}</pre>
-${TTS?`<button data-act="say" data-t="stmt" style="margin-bottom:10px">Read the problem aloud</button>`:""}
+${canSpeak()?`<button data-act="say" data-t="stmt" style="margin-bottom:10px">Read the problem aloud</button>`:""}
 ${p.m==="live"&&SAMPLE&&!locked?`<details ${W.chat.length?"open":""}><summary>Ask the interviewer clarifying questions</summary><div class="chat" id="chat">${W.chat.map(m=>`<div class="msg ${m.role==="user"?"u":"a"}">${esc(m.content)}</div>`).join("")||'<div class="sm mut">Try: “Can the input be empty?” or “What should happen with ties?”</div>'}</div><div class="row"><input id="chatin" placeholder="Type your question" style="flex:1 1 220px"><button data-act="ask">Ask</button></div></details>`:""}
 <label for="code" class="sm"><b>Your solution</b> (Kotlin or your Codility language)</label><textarea id="code" class="code" spellcheck="false" placeholder="fun solution(A: IntArray): Int {&#10;    &#10;}">${esc(dr.code)}</textarea>
 <label for="tests" class="sm"><b>Your own test cases</b>: Codility shows only one or two, so list yours</label><textarea id="tests" style="min-height:80px" placeholder="[] -> ?&#10;[1] -> ?&#10;max size, all equal, negatives…">${esc(dr.tests)}</textarea>
@@ -782,9 +784,10 @@ return `<div class="wrap"><h1>Communication practice</h1><p class="mut" style="m
 <h3 style="margin-top:20px">Your intro pitch</h3><p class="sm mut">Draft your 60-second answer to “Tell me about yourself.” Kept between visits.</p><textarea id="pitch" style="min-height:200px" placeholder="I'm a senior Android engineer with 10+ years in Kotlin… At MegaPlug I own the end-to-end architecture… I'm looking for…">${esc(S.pitch)}</textarea></div>
 <div><div class="pn"><div class="row" style="justify-content:space-between"><span class="tag">${esc(q[1])}</span><span class="timer num" data-timer="${SP.end||""}">${fmt(SP.end?(SP.end-Date.now())/1000:120)}</span></div><p class="q" style="font:600 clamp(22px,3vw,28px)/1.25 'Source Serif 4',serif;margin:12px 0">${esc(q[2])}</p>
 <details><summary>What the screener listens for</summary><p>${esc(q[3])}</p></details>
-<div class="row" style="margin-top:6px"><button data-act="ma">${SP.ma?"Hide":"Show"} model answer</button>${TTS?`<button data-act="sayma">Hear model answer</button>`:""}</div>
+<div class="row" style="margin-top:6px"><button data-act="ma">${SP.ma?"Hide":"Show"} model answer</button>${canSpeak()?`<button data-act="sayma">Hear model answer</button>`:""}</div>
 ${SP.ma?`<div class="fb ma" style="margin-top:10px">${maHtml(SP.qi)}</div><p class="sm mut">Highlighted parts are placeholders: swap in your real numbers and stories. Read it aloud twice, hide it, then answer in your own words.</p>`:""}
-<div class="row" style="margin-top:10px"><button class="pri" data-act="sstart">Start 2-minute answer</button>${TTS?`<button data-act="say" data-t="q">Hear the question</button>`:""}${DICT?`<button data-act="mic" id="micbtn">Dictate my answer</button>`:""}</div></div>
+${voicePanel()}
+<div class="row" style="margin-top:10px"><button class="pri" data-act="sstart">Start 2-minute answer</button>${canSpeak()?`<button data-act="say" data-t="q">Hear the question</button>`:""}${DICT?`<button data-act="mic" id="micbtn">Dictate my answer</button>`:""}</div></div>
 <label for="ans" class="sm" style="display:block;margin-top:14px"><b>Transcript</b> <span id="partial" class="mut"></span></label><textarea id="ans" style="min-height:160px">${esc(SP.text)}</textarea>
 <div class="stats"><div class="stat"><strong class="num" id="swords">${words}</strong><span class="sm mut">words</span></div><div class="stat"><strong class="num" id="swpm">${wpm||"–"}</strong><span class="sm mut">words/min (aim 120–150)</span></div><div class="stat"><strong class="num" id="sfill">${fl.n}</strong><span class="sm mut">filler words</span></div></div>
 <div class="row" style="margin-top:14px">${SAMPLE?`<button class="sl" data-act="sfb">Get feedback from Claude</button>`:""}<span class="sm">Rate yourself:</span>${[4,6,8,10].map(n=>`<button data-act="srate" data-n="${n}">${n}/10</button>`).join("")}</div>
@@ -824,7 +827,35 @@ return `<div class="wrap"><h1>Progress</h1><div class="stats" style="margin-bott
 const VIEWS={today:vToday,phases:vPhases,coding:vCoding,mock:vMock,speak:vSpeak,cards:vCards,project:vProject,progress:vProgress};
 let cur="today";
 function render(){const h=(location.hash||"#today").slice(1);cur=VIEWS[h]?h:(h.startsWith("phase")?"phases":"today");V.innerHTML=VIEWS[cur]();document.querySelectorAll("#nav a").forEach(a=>{if(a.getAttribute("href")==="#"+cur)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});const ch=document.getElementById("chat");if(ch)ch.scrollTop=ch.scrollHeight}
-window.addEventListener("hashchange",()=>{render();window.scrollTo(0,0)});
+window.addEventListener("hashchange",()=>{stopSpeak();render();window.scrollTo(0,0)});
+
+/* ================= SPEECH ================= */
+const HAS_WS=typeof window.speechSynthesis!=="undefined";
+const canSpeak=()=>!!TTS||HAS_WS;
+const KV=[["af_heart","Heart · US female"],["af_bella","Bella · US female"],["am_michael","Michael · US male"],["am_adam","Adam · US male"],["bf_emma","Emma · UK female"],["bm_george","George · UK male"],["bm_daniel","Daniel · UK male"]];
+const SPK={run:0,k:null,kp:null,ctx:null,src:null,busy:false};
+function spStat(t){const el=document.getElementById("ttsstat");if(el)el.textContent=t||""}
+function enVoices(){if(!HAS_WS)return[];return speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang)).sort((a,b)=>vScore(b)-vScore(a)||a.name.localeCompare(b.name))}
+function vScore(v){let s=0;if(/premium/i.test(v.name))s+=6;if(/enhanced|natural|neural/i.test(v.name))s+=4;if(/google/i.test(v.name))s+=2;if(/^en[-_]US/i.test(v.lang))s+=1;if(/^(samantha|daniel|karen|moira|serena|ava|zoe|evan|tom)/i.test(v.name))s+=2;return s}
+function chunks(text,max){const sents=text.replace(/\s+\n/g,"\n").split(/(?<=[.!?])\s+|\n+/).map(x=>x.trim()).filter(Boolean);const out=[];let cur="";for(const s of sents){if(cur&&(cur+" "+s).length>max){out.push(cur);cur=s}else cur=cur?cur+" "+s:s}if(cur)out.push(cur);return out}
+function stopSpeak(){SPK.run++;if(HAS_WS)try{speechSynthesis.cancel()}catch(e){}try{SPK.src&&SPK.src.stop()}catch(e){}SPK.src=null;if(TTS&&TTS.stop)try{TTS.stop()}catch(e){}setBusy(false)}
+function setBusy(on){SPK.busy=on;document.querySelectorAll("[data-act=stopspeak]").forEach(b=>b.disabled=!on)}
+function speak(text){stopSpeak();const run=SPK.run;const rate=S.tts.rate;setBusy(true);
+if(TTS){TTS.speak(text.slice(0,1900),{rate}).catch(()=>{}).finally(()=>{if(run===SPK.run)setBusy(false)});return}
+if(S.tts.engine==="kokoro"){if(!SPK.ctx){try{SPK.ctx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(SPK.ctx)SPK.ctx.resume().catch(()=>{});speakKokoro(text,run).catch(e=>{if(run!==SPK.run)return;spStat("The natural voice couldn't load here, so the browser voice is reading it.");speakBrowser(text,run)});return}
+speakBrowser(text,run)}
+function speakBrowser(text,run){if(!HAS_WS){setBusy(false);spStat("This browser has no built-in voice.");return}const vs=enVoices();const v=vs.find(x=>x.name===S.tts.voice)||vs[0];const parts=chunks(text,220);parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);if(v){u.voice=v;u.lang=v.lang}else u.lang="en-US";u.rate=S.tts.rate;if(i===parts.length-1)u.onend=u.onerror=()=>{if(run===SPK.run)setBusy(false)};speechSynthesis.speak(u)})}
+async function loadKokoro(){if(SPK.k)return SPK.k;if(!SPK.kp){SPK.kp=(async()=>{spStat("Loading the natural voice (one-time download of about 90 MB)…");const m=await import("https://cdn.jsdelivr.net/npm/kokoro-js@1.2.1/dist/kokoro.web.js");const files={};return m.KokoroTTS.from_pretrained("onnx-community/Kokoro-82M-v1.0-ONNX",{dtype:"q8",device:"wasm",progress_callback:p=>{if(p&&p.status==="progress"&&p.total){files[p.file]=[p.loaded,p.total];let l=0,t=0;for(const k in files){l+=files[k][0];t+=files[k][1]}spStat("Downloading the natural voice: "+Math.round(l/1048576)+" of "+Math.round(t/1048576)+" MB")}}})})()}try{SPK.k=await SPK.kp;spStat("Natural voice ready. It's saved in the browser, so next time it starts faster.");return SPK.k}catch(e){SPK.kp=null;throw e}}
+function playPcm(arr,sr,run){return new Promise(res=>{if(run!==SPK.run||!SPK.ctx)return res();const buf=SPK.ctx.createBuffer(1,arr.length,sr);buf.copyToChannel(arr,0);const src=SPK.ctx.createBufferSource();src.buffer=buf;src.connect(SPK.ctx.destination);src.onended=()=>res();SPK.src=src;src.start()})}
+async function speakKokoro(text,run){const k=await loadKokoro();if(run!==SPK.run)return;const parts=chunks(text,260);const gen=p=>k.generate(p,{voice:S.tts.kv,speed:S.tts.rate});spStat("Generating speech…");let next=gen(parts[0]);for(let i=0;i<parts.length;i++){const a=await next;if(run!==SPK.run)return;if(i+1<parts.length)next=gen(parts[i+1]);if(i===0)spStat("");await playPcm(a.audio,a.sampling_rate,run)}if(run===SPK.run)setBusy(false)}
+function voicePanel(){if(!canSpeak())return"";const r=S.tts.rate;
+if(TTS)return `<div class="vp row"><b class="sm">Voice: Claude</b><label class="sm" for="ttsrate">Speed</label><input id="ttsrate" type="range" min="0.7" max="1.2" step="0.05" value="${r}" style="width:9em;min-height:0;padding:0"><span class="sm num">${r.toFixed(2)}×</span><button data-act="stopspeak" disabled>Stop</button></div>`;
+const vs=enVoices();return `<div class="vp"><div class="row"><label class="sm" for="ttseng"><b>Voice</b></label><select id="ttseng" style="width:auto">${HAS_WS?`<option value="browser" ${S.tts.engine!=="kokoro"?"selected":""}>Built-in browser voice</option>`:""}<option value="kokoro" ${S.tts.engine==="kokoro"?"selected":""}>Natural voice (Kokoro, free)</option></select>
+${S.tts.engine==="kokoro"?`<select id="ttskv" aria-label="Natural voice" style="width:auto">${KV.map(v=>`<option value="${v[0]}" ${v[0]===S.tts.kv?"selected":""}>${v[1]}</option>`).join("")}</select>`:`<select id="ttsvoice" aria-label="Browser voice" style="width:auto;max-width:18em">${vs.length?vs.map(v=>`<option value="${esc(v.name)}" ${v.name===S.tts.voice?"selected":""}>${esc(v.name)} · ${esc(v.lang)}</option>`).join(""):"<option>Default voice</option>"}</select>`}
+<label class="sm" for="ttsrate">Speed</label><input id="ttsrate" type="range" min="0.7" max="1.2" step="0.05" value="${r}" style="width:8em;min-height:0;padding:0"><span class="sm num">${r.toFixed(2)}×</span>
+<button data-act="testvoice">Test</button><button data-act="stopspeak" ${SPK.busy?"":"disabled"}>Stop</button></div>
+<p class="sm mut" id="ttsstat" style="margin:6px 0 0">${S.tts.engine==="kokoro"?(SPK.k?"Natural voice ready.":"Runs entirely in your browser. The first play downloads about 90 MB once."):"On a Mac, the voices marked Premium or Enhanced sound best. Add more under System Settings → Accessibility → Spoken Content."}</p></div>`}
+if(HAS_WS)try{speechSynthesis.onvoiceschanged=()=>{if(cur==="speak"&&S.tts.engine!=="kokoro"){const sel=document.getElementById("ttsvoice");if(sel&&sel.options.length<=1)render()}}}catch(e){}
 
 /* ================= AI ================= */
 async function ask(prompt,json){if(!SAMPLE)throw{message:"unavailable"};if(json&&SAMPLE.json){try{return await SAMPLE.json(prompt,{modelTier:"default"})}catch(e){if(e&&e.code==="not_granted")throw e}}const r=await SAMPLE(prompt,{modelTier:"default"});if(!json)return r.text;const m=r.text.match(/\{[\s\S]*\}/);return JSON.parse(m?m[0]:r.text)}
@@ -841,7 +872,11 @@ document.addEventListener("change",e=>{const t=e.target;
 if(t.dataset.ck){S.ck[t.dataset.ck]=t.checked;save()}
 if(t.id==="pfilter"){W.filter=t.value;render()}
 if(t.id==="qsel"){SP={qi:+t.value,end:0,text:"",t0:0,dictMs:0,fb:null};render()}
-if(t.id==="ccat"){CD.cat=t.value;CD.i=null;render()}});
+if(t.id==="ccat"){CD.cat=t.value;CD.i=null;render()}
+if(t.id==="ttseng"){stopSpeak();S.tts.engine=t.value;save();render()}
+if(t.id==="ttsvoice"){S.tts.voice=t.value;save()}
+if(t.id==="ttskv"){S.tts.kv=t.value;save()}
+if(t.id==="ttsrate"){S.tts.rate=+t.value;save();if(t.nextElementSibling)t.nextElementSibling.textContent=S.tts.rate.toFixed(2)+"×"}});
 document.addEventListener("keydown",e=>{
 if(e.target.id==="code"&&e.key==="Tab"){e.preventDefault();const a=e.target,s=a.selectionStart;a.setRangeText("    ",s,a.selectionEnd,"end");a.dispatchEvent(new Event("input",{bubbles:true}))}
 if(e.target.id==="chatin"&&e.key==="Enter"){e.preventDefault();doAsk()}
@@ -867,7 +902,7 @@ if(a==="review"){const p=curP(),dr=DR[p.id]||{};const out=document.getElementByI
 try{const r=await ask(`You are grading a Codility-style solution like Codility's hidden tests would. Problem: ${p.s}\nExamples: ${p.x}\nCandidate code:\n${dr.code}\nCandidate's own tests:\n${dr.tests||"(none)"}\nReturn JSON only: {"estimated_score":0-100,"correct":true|false,"complexity":"time and space of the candidate's code","bugs":["..."],"missed_edge_cases":["..."],"performance_risk":"...","one_improvement":"..."}. Be strict and concrete; do not rewrite the full solution.`,true);
 out.innerHTML=`<div class="fb"><b>Estimated score: ${esc(r.estimated_score)}/100</b> · ${r.correct?"looks correct":"not correct yet"}\nComplexity: ${esc(r.complexity)}\n${(r.bugs||[]).length?"Bugs:\n"+r.bugs.map(x=>"• "+esc(x)).join("\n")+"\n":""}${(r.missed_edge_cases||[]).length?"Missed edge cases:\n"+r.missed_edge_cases.map(x=>"• "+esc(x)).join("\n")+"\n":""}Performance: ${esc(r.performance_risk)}\nNext: ${esc(r.one_improvement)}</div>`}catch(err){out.innerHTML=`<p class="fb">${aiErr(err)}</p>`}return}
 if(a==="ask"){doAsk();return}
-if(a==="say"&&TTS){const p=curP();const txt=b.dataset.t==="q"?QS[SP.qi][2]:p.s+" Example: "+p.x;TTS.speak(txt.slice(0,1900)).catch(()=>{});return}
+if(a==="say"){const txt=b.dataset.t==="q"?QS[SP.qi][2]:(()=>{const p=curP();return p.s+"\nExample: "+p.x})();speak(txt);return}
 if(a==="gen"){const o=document.getElementById("genout");o.textContent="Writing a new problem…";const lvl=["E","M","H"][Math.floor(Math.random()*3)];
 try{const r=await ask(`Write one original Codility-style algorithm task for a Kotlin developer preparing for Toptal's timed test, difficulty ${lvl==="E"?"easy":lvl==="M"?"medium":"hard"}, topic chosen from prefix sums, stacks, sorting, greedy, sliding window, binary search, DP, counting. Return JSON only: {"t":"short title","c":"topic","s":"full statement with input bounds","x":"2-3 examples as 'input → output' lines","e":["edge cases"],"h":["2 hints"],"k":"correct Kotlin reference solution named solution","cx":"time and space"}.`,true);
 if(!r.t||!r.k)throw{};const np={id:"g"+Date.now(),t:String(r.t),c:String(r.c||"Generated"),l:lvl,m:"cod",s:String(r.s),x:String(r.x||""),e:(r.e||[]).map(String),h:(r.h||[]).map(String),k:String(r.k),cx:String(r.cx||"")};S.custom.push(np);if(S.custom.length>60)S.custom.shift();save();openProblem(np.id,"cod")}catch(err){o.textContent=aiErr(err)}return}
@@ -877,7 +912,9 @@ if(a==="mnext"||a==="mprev"){if(a==="mnext"&&MK.i===MK.ids.length-1){MK.phase="g
 if(a==="msave"){const sc=MK.ids.map((id,i)=>Math.max(0,Math.min(100,+(document.getElementById("ms"+i).value||0))));MK.ids.forEach((id,i)=>{S.p[id]=gradeItem(S.p[id],sc[i]>=100?3:sc[i]>=70?2:sc[i]>=30?1:0)});logIt("mock",MK.type,sc.reduce((x,y)=>x+y,0)/sc.length/100,(Date.now()-MK.start)/60000);save();MK=null;render();return}
 if(a==="mquit"){MK=null;render();return}
 if(a==="ma"){SP.ma=!SP.ma;render();return}
-if(a==="sayma"&&TTS){TTS.speak(maPlain(SP.qi).slice(0,1900),{rate:.9}).catch(()=>{});return}
+if(a==="sayma"){speak(maPlain(SP.qi));return}
+if(a==="testvoice"){speak("Hi, I'm Michael. I'm a senior Android engineer from Cairo, and I'm practising for my Toptal interview.");return}
+if(a==="stopspeak"){stopSpeak();return}
 if(a==="practice"){SP={qi:+b.dataset.i,end:0,text:"",t0:0,dictMs:0,fb:null,ma:true};render();window.scrollTo(0,0);return}
 if(a==="qrand"){SP={qi:Math.floor(Math.random()*QS.length),end:0,text:"",t0:0,dictMs:0,fb:null};render();return}
 if(a==="sstart"){SP.end=Date.now()+120000;SP.t0=Date.now();SP.dictMs=0;render();return}
